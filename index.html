@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قرية ارماديلو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, playful, a village tale told at the majlis
+   IDEA: a desert oasis that grows one building per day, like a souvenir diorama
+   PICTURE: wide golden-hour scene of dunes, palms and mud-brick buildings with villagers standing in it
+   COLOUR and TYPE: sand dominant, date-brown support, tile turquoise accent; Reem Kufi titles, Tajawal body
+   LAYOUT: title strip, full-width scene, then cards for treasury, vote, mini-game, invite, people, log */
+:root{color-scheme:light dark;
+--bg:light-dark(#f1d9a8,#1a120b);--card:light-dark(#fbf1dc,#2a1d12);--ink:light-dark(#2a1a0e,#f3e6cf);--mute:light-dark(#7a5a3c,#c2a888);
+--line:light-dark(#e2c693,#4a3622);--accent:light-dark(#0e8f86,#3cc4b9);--accent-ink:light-dark(#fff,#0b1d1b);
+--sky1:light-dark(#f6e3b8,#0f1a1c);--sky2:light-dark(#f0ac6c,#3a3326);--sun:light-dark(#fff3c4,#f4efe0);
+--dune1:light-dark(#e1aa62,#5a4630);--dune2:light-dark(#eac28a,#3e3426);--sand:light-dark(#e8c588,#4a3a28);
+--clay:light-dark(#c98b55,#9c6a42);--clay-l:light-dark(#dba673,#b07c50);--wood:light-dark(#6b3f1f,#4a2a14);--dark:#3a2414;
+--date:#6b3a1a;--water:#2a93b8;--leaf:light-dark(#4f7d2c,#5f8f3a);--trunk:#8a5a2b;--tent:#3b2a20}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Tajawal,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Reem Kufi",Tajawal,sans-serif;margin:0;line-height:1.1;text-wrap:balance}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:20px max(5vw,16px) 16px}
+h1{font-size:clamp(32px,5vw,48px)}.sub{margin:4px 0 0;color:var(--mute)}
+.clock{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 16px;text-align:center}
+.clock b{display:block;font:700 26px/1.2 "Reem Kufi",sans-serif;font-variant-numeric:tabular-nums}.clock small{color:var(--mute);font-size:13px}
+.stage{position:relative;background:#d9b06f;height:100vh;height:100dvh;overflow:hidden}
+body{overflow:hidden}
+.mtop{position:absolute;top:10px;inset-inline:10px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none;z-index:2}#mhud{display:contents}
+.pill.ttl{font:700 18px "Reem Kufi",sans-serif;background:#0e8f86;color:#fff}.pill b{font-variant-numeric:tabular-nums}
+.stage .status{flex-basis:100%;margin-inline:auto;max-width:520px;border:3px solid #5e3b1e;box-shadow:3px 3px 0 #5e3b1e;font-size:14px;padding:6px 12px}
+.toast{flex-basis:100%;margin-inline:auto;max-width:520px;background:#3a2414;color:#fbf1dc;border:3px solid #fbf1dc;box-shadow:3px 3px 0 #5e3b1e;padding:8px 16px;font-weight:700;max-width:calc(100% - 20px);text-align:center}
+.tbar{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:3}
+.tb{position:relative;display:grid;justify-items:center;gap:2px;min-width:62px;min-height:58px;padding:6px 8px;background:#fbf1dc;color:#3a2414;border:3px solid #5e3b1e;box-shadow:3px 3px 0 #5e3b1e;font:700 13px Tajawal,sans-serif;cursor:pointer}
+.tb svg{width:24px;height:24px}.tb.main{background:#0e8f86;color:#fff}.tb.on{background:#f3d9a0;transform:translate(2px,2px);box-shadow:1px 1px 0 #5e3b1e}
+.tb:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.tb em{position:absolute;top:-8px;inset-inline-end:-8px;min-width:22px;height:22px;background:#e8742a;color:#fff;border:2px solid #5e3b1e;font:700 12px/18px Tajawal;font-style:normal}
+.tb em:empty{display:none}.dot{position:absolute;top:-6px;inset-inline-end:-6px;width:14px;height:14px;background:#e8742a;border:2px solid #5e3b1e}
+.drawer{position:absolute;top:62px;bottom:84px;inset-inline-start:10px;width:min(400px,calc(100% - 20px));overflow:auto;background:var(--card);border:3px solid #5e3b1e;box-shadow:4px 4px 0 #5e3b1e;padding:8px 14px 14px;z-index:4}
+.drawer .card{border:0;border-radius:0;background:none;padding:8px 0 14px;border-bottom:2px dashed var(--line)}.drawer .card:last-child{border:0}
+.dx{position:sticky;top:0;float:inline-end;width:38px;height:38px;font-size:22px;z-index:1}
+.drawer .people{grid-template-columns:1fr}
+.map{position:relative;height:100%;touch-action:none;cursor:grab;overflow:hidden;user-select:none;-webkit-user-select:none}
+.map:active{cursor:grabbing}
+.map canvas{display:block;width:100%;height:100%;image-rendering:crisp-edges;image-rendering:pixelated}
+:root[data-theme=dark] .map canvas{filter:brightness(.68) saturate(.85) hue-rotate(-8deg)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .map canvas{filter:brightness(.68) saturate(.85) hue-rotate(-8deg)}}
+#lbl{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;left:0;top:0;background:#fbf1dc;color:#3a2414;border:2px solid #5e3b1e;border-radius:0;box-shadow:2px 2px 0 #5e3b1e;padding:1px 8px;font:700 13px/1.5 Tajawal,sans-serif;white-space:nowrap;will-change:transform}
+.lb.acc{background:#0e8f86;color:#fff}
+.mhud{position:absolute;top:12px;inset-inline-start:12px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#fbf1dc;color:#3a2414;border:3px solid #5e3b1e;box-shadow:3px 3px 0 #5e3b1e;padding:4px 12px;font-weight:700;font-size:15px;white-space:nowrap}
+.pill svg{width:18px;height:18px}
+.zbtns{z-index:3;position:absolute;bottom:84px;inset-inline-end:12px;display:grid;gap:8px}
+.zb{width:44px;height:44px;border:3px solid #5e3b1e;background:#fbf1dc;color:#3a2414;font:700 22px/1 Tajawal,sans-serif;cursor:pointer;box-shadow:3px 3px 0 #5e3b1e}
+.zb:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #5e3b1e}
+.info{z-index:3;position:absolute;bottom:84px;left:50%;transform:translateX(-50%);width:min(420px,calc(100% - 90px));background:#fbf1dc;color:#3a2414;border:3px solid #5e3b1e;box-shadow:4px 4px 0 #5e3b1e;padding:10px 16px}
+.info b{font:700 19px "Reem Kufi",sans-serif;display:block}.info p{margin:2px 0 0;font-size:15px}
+.status{background:var(--accent);color:var(--accent-ink);text-align:center;padding:8px 16px;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;max-width:1240px;margin:auto;padding:24px max(4vw,16px) 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card h2{font-size:24px;margin-bottom:12px}.wide{grid-column:1/-1}
+.hint{color:var(--mute);font-size:14px;margin:8px 0 0}
+.res{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:4px 10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.res:last-of-type{border:0}.res svg,.chip svg{width:24px;height:24px}.res b{font:700 28px/1 "Reem Kufi",sans-serif;font-variant-numeric:tabular-nums}
+.res em{font-style:normal;color:var(--accent);font-size:14px;white-space:nowrap}
+.opts{display:grid;gap:10px}
+.opt{all:unset;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg)}
+.opt:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.opt .on-n{font:700 19px "Reem Kufi",sans-serif}.opt .od{grid-column:1/-1;color:var(--mute);font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;grid-column:1/-1}.chip{display:inline-flex;align-items:center;gap:3px;font-size:14px;white-space:nowrap}.chip svg{width:16px;height:16px}
+.bar{grid-column:1/-1;height:8px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);border-radius:9px;transition:width .4s}
+.vc{font-size:14px;color:var(--mute);white-space:nowrap;align-self:start}
+.verdict{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--bg);font-size:15px}
+.btn{font:700 17px Tajawal,sans-serif;min-height:46px;padding:0 22px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.link{flex:1 1 200px;font:15px Tajawal,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);direction:ltr;min-height:44px}
+.big{font:700 40px/1 "Reem Kufi",sans-serif}
+.people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px}
+.people li{display:grid;grid-template-columns:14px 1fr auto;gap:2px 10px;align-items:center;padding:10px 12px;background:var(--bg);border-radius:12px}
+.people li i{width:14px;height:14px;border-radius:50%;grid-row:span 2}.people small{color:var(--mute);font-size:13px}.people .n{text-align:end;font-weight:700;grid-row:span 2}
+.people li.me{outline:2px solid var(--accent)}
+.log{list-style:none;margin:0;padding:0}.log li{padding:8px 0;border-bottom:1px dashed var(--line)}.log small{color:var(--mute);display:block;font-size:13px}
+.modal{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:16px;z-index:9}
+.box{background:var(--card);border-radius:20px;padding:22px;width:min(520px,100%);max-height:94vh;overflow:auto}
+.box h2{font-size:28px;margin-bottom:6px}
+label.f{display:block;font-weight:700;margin:14px 0 6px}
+.in{width:100%;font:16px Tajawal,sans-serif;padding:10px 12px;min-height:46px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.roles label{display:grid;gap:2px;padding:10px;border:2px solid var(--line);border-radius:12px;cursor:pointer;text-align:center;font-size:13px;color:var(--mute)}
+.roles b{color:var(--ink);font-size:16px}.roles input{position:absolute;opacity:0}.roles label:has(input:checked){border-color:var(--accent);background:var(--bg)}
+.roles label:has(input:focus-visible){outline:3px solid var(--accent)}
+.hud{display:flex;justify-content:space-between;gap:10px;font-weight:700;margin-bottom:8px;flex-wrap:wrap}
+#cv{image-rendering:pixelated;width:100%;aspect-ratio:480/400;border-radius:14px;touch-action:none;display:block;background:#f6e3b8}
+@media(max-width:600px){.pill{font-size:13px;padding:3px 8px}.pill.ttl{font-size:15px}.tb{min-width:56px;padding:5px 4px}.roles{grid-template-columns:1fr}.big{font-size:32px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.drawer .card h2{font-size:22px}
+.btn{border-radius:0;border:3px solid #5e3b1e;box-shadow:3px 3px 0 #5e3b1e}.btn.ghost{border:3px solid #5e3b1e;background:var(--bg)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #5e3b1e}.btn.sm{min-height:38px;padding:0 10px;font-size:14px}
+.info .btn{margin-top:8px}
+.en{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;padding:12px;background:var(--bg);border:3px solid #5e3b1e;box-shadow:3px 3px 0 #5e3b1e;margin:6px 0 16px}
+.en small{color:var(--mute);font-size:12px}
+.enI{width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe68a,#f2b71f 65%,#c98a10);border:3px solid #7a4f1a;box-shadow:0 3px 0 #5e3b1e}.enI svg{width:26px;height:26px}
+.sb{height:10px;background:#d8c6a2;border:2px solid #8a6a3c;margin:4px 0}.sb i{display:block;height:100%;background:#4f8a3a}
+.works{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;justify-items:center}
+.wk{all:unset;cursor:pointer;display:grid;justify-items:center;text-align:center}
+.wkc{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffe08a,#f0b429 60%,#c9870f);border:4px solid #7a4f1a;box-shadow:inset 0 0 0 4px #f7cf55,0 3px 0 #5e3b1e}.wkc svg{width:36px;height:36px}
+.wkl{position:relative;margin-top:-13px;background:#3a2414;color:#fbf1dc;font:700 12px/1.7 Tajawal,sans-serif;padding:0 6px;border:2px solid #f0b429;white-space:nowrap;display:inline-flex;align-items:center;gap:2px}.wkl svg{width:11px;height:11px}
+.wkn{font-size:12px;font-weight:700;margin-top:3px;color:var(--mute)}
+.wk.job .wkc{box-shadow:inset 0 0 0 4px #f7cf55,0 0 0 4px #0e8f86,0 3px 0 #5e3b1e}
+.wk:disabled{opacity:.45;cursor:not-allowed}.wk:focus-visible .wkc{outline:3px solid var(--accent);outline-offset:3px}.wk:active .wkc{transform:translateY(2px)}
+.jobs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.jobb{all:unset;cursor:pointer;display:grid;gap:2px;padding:10px;border:3px solid #5e3b1e;background:var(--bg);box-shadow:3px 3px 0 #5e3b1e}.jobb b{font-size:16px}
+.jobb.on{background:#0e8f86;color:#fff}.jobb small{font-size:12px;opacity:.85;line-height:1.4}.jobb:focus-visible{outline:3px solid var(--accent)}
+.stat{display:grid;grid-template-columns:52px minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.stat .sic{grid-row:1/4;grid-column:1}.stat b{grid-column:2;grid-row:1;font-size:17px;line-height:1.3}.stat small{grid-column:2;grid-row:2;color:var(--mute);font-size:13px;line-height:1.3}
+.stat .sb{grid-column:2;grid-row:3;max-width:190px}.stat .sn{grid-column:3;grid-row:1/4;font:700 28px "Reem Kufi",sans-serif}
+.sic{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff6dc,#efd29a);border:3px solid #b5853f;box-shadow:0 2px 0 #8a6a3c}.sic svg{width:28px;height:28px}
+.sic.sm{width:40px;height:40px}.sic.sm svg{width:22px;height:22px}
+.who{display:flex;gap:14px;align-items:center}.who .btn{margin-top:8px}
+#meC{width:72px;height:112px;image-rendering:pixelated;background:#efd39f;border:3px solid #5e3b1e;padding:6px;box-sizing:content-box;flex:none}
+.chip.miss{color:#b3261e}
+.invg{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}.iv{display:grid;justify-items:center;padding:8px 2px;background:var(--bg);border:2px solid var(--line)}
+.iv svg{width:24px;height:24px}.iv b{font:700 18px "Reem Kufi",sans-serif}.iv small{font-size:12px;color:var(--mute)}
+.coins{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;margin:6px 0 10px}.coins svg{width:28px;height:28px}.coins b{font:700 30px "Reem Kufi",sans-serif}
+.seg{display:flex;margin-bottom:6px}.seg button{min-height:38px;min-width:54px;border:3px solid #5e3b1e;background:var(--bg);color:var(--ink);font:700 15px Tajawal,sans-serif;cursor:pointer;margin-inline-end:-3px}.seg button.on{background:#0e8f86;color:#fff}
+.shop{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}.shop small{display:block;color:var(--mute);font-size:12px;line-height:1.3}
+.don{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.don .btn svg{width:16px;height:16px;vertical-align:-3px}
+.pill svg{width:18px;height:18px}
+.maker{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;margin-top:10px}
+#jPrev{width:90px;height:140px;image-rendering:pixelated;background:#efd39f;border:3px solid #5e3b1e;padding:8px;box-sizing:content-box}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{width:38px;height:38px;border:3px solid #5e3b1e;cursor:pointer;padding:0}.sw button.on{outline:3px solid #0e8f86;outline-offset:2px}
+.box{border-radius:0;border:3px solid #5e3b1e;box-shadow:5px 5px 0 #5e3b1e}
+@media(max-width:600px){.maker{grid-template-columns:1fr}#jPrev{margin-inline:auto;width:72px;height:112px}.tbar{gap:4px}.tb{min-width:52px;font-size:12px}}
+.tag{font-size:11px;font-weight:700;background:#e9c46a;color:#3a2414;border:2px solid #5e3b1e;padding:0 5px;margin-inline-start:4px;white-space:nowrap}
+.jrow{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.jrow b{display:block;font-size:17px}.jrow small{display:block;color:var(--mute);font-size:12px;line-height:1.35}.jrow .sb{max-width:200px}
+.jrow .sn{font:700 26px "Reem Kufi",sans-serif;text-align:center}.jrow .sn small{display:inline;font-size:12px}
+.jrow .wkc{width:64px;height:64px}.jrow .wkc svg{width:32px;height:32px}
+#wc{image-rendering:pixelated;width:100%;aspect-ratio:480/400;touch-action:none;display:block;background:#f6e3b8;border:3px solid #5e3b1e}
+.people .n .btn{min-height:34px}
+.quest{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.quest b{font-size:16px}.quest small{display:block;color:var(--mute);font-size:12px}.quest .sb{max-width:240px}.quest.claimed{opacity:.6}
+.qd{font-weight:700;color:#2e7d32;white-space:nowrap}
+@media(max-width:600px){.tbar{gap:3px}.tb{min-width:46px;padding:5px 2px;font-size:11px}.tb svg{width:20px;height:20px}}
+.talk{position:fixed;inset:0;z-index:8;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(transparent 30%,#000a);padding:14px 14px 18px}
+.tkWrap{position:relative;width:min(780px,100%)}
+.tkPort{display:flex;align-items:flex-end;margin-bottom:-18px;padding-inline-start:14px;position:relative;z-index:0}
+.tkPort img{width:min(240px,40vw,38vh);height:auto;aspect-ratio:1/1;object-fit:contain;flex:none;display:block;image-rendering:pixelated;image-rendering:crisp-edges;background:radial-gradient(circle at 50% 38%,#f9e8c2,#dcab6c 70%,#b98a4e);border:4px solid #c9a043;box-shadow:0 0 0 4px #3a2414,7px 7px 0 4px #1a0f08;animation:tkIn .28s steps(4) both}
+.tkPort img+img{margin-inline-start:14px;animation-delay:.08s}
+@keyframes tkIn{from{transform:translateY(24px);opacity:0}}
+.tkBox{position:relative;z-index:1;background:#2a1a10;color:#fbf1dc;border:4px solid #c9a043;box-shadow:0 0 0 4px #3a2414,inset 0 0 0 3px #5e3b1e,inset 0 0 0 6px #2a1a10,inset 0 0 0 8px #4a2e1a,7px 7px 0 4px #1a0f08;padding:30px 22px 16px;cursor:pointer}
+.tkBox::before,.tkBox::after{content:"";position:absolute;top:8px;width:8px;height:8px;background:#e9c46a;box-shadow:0 0 0 2px #5e3b1e}
+.tkBox::before{inset-inline-start:8px}.tkBox::after{inset-inline-end:8px}
+.tkName{position:absolute;top:-22px;inset-inline-end:22px;background:#7a1f2b;color:#fbf1dc;border:3px solid #c9a043;box-shadow:0 0 0 3px #3a2414,4px 4px 0 3px #1a0f08;padding:2px 18px;font:700 21px "Reem Kufi",sans-serif}
+.tkText{margin:0;font-size:19px;line-height:1.75;min-height:3.5em;max-height:32vh;overflow:auto}
+@media(max-height:520px){.tkBox{padding:24px 16px 10px}.tkText{font-size:16px;min-height:0}.tkBtns{margin-top:6px}.tkBox .btn{min-height:38px}}
+.tkSub{margin:8px 0 0;color:#e9c46a;font-size:15px;font-weight:700}
+.tkBtns{display:flex;gap:10px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+.tkBox .btn{box-shadow:3px 3px 0 #1a0f08;border-color:#c9a043}.tkBox .btn.ghost{background:transparent;color:#fbf1dc}
+.tkMore{position:absolute;bottom:8px;inset-inline-start:14px;color:#e9c46a;font-size:14px;animation:tkB .8s steps(2) infinite}@keyframes tkB{50%{opacity:0}}
+@media(max-width:600px){.tkText{font-size:17px}.tkName{font-size:18px}.tkBox{padding:26px 14px 14px}}
+@media(prefers-reduced-motion:reduce){.tkPort img,.tkMore{animation:none}}
+.cook{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;margin:-4px 0 12px;background:var(--bg);border:3px solid #5e3b1e;box-shadow:3px 3px 0 #5e3b1e}
+.cook b{display:block}.cook small{display:block;color:var(--mute);font-size:12px;line-height:1.4}.cook.locked{opacity:.65}.cook .btn svg{width:14px;height:14px;vertical-align:-2px}
+.drawer .card .cook{margin:0}
+.mjl{z-index:7}.mjBox{width:min(780px,100%)}
+#mjc{display:block;width:100%;aspect-ratio:192/120;image-rendering:pixelated;image-rendering:crisp-edges;border:3px solid #5e3b1e;cursor:pointer;background:#1f150f}
+</style>
+<script>
+/* website build: stands in for Claude's shared database with this browser's own storage */
+(()=>{const K='armadillo:',subs=new Set();
+const load=k=>{try{return JSON.parse(localStorage.getItem(K+k))}catch(e){return null}};
+const save=(k,v)=>{try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}};
+const emit=()=>subs.forEach(f=>{try{f()}catch(e){}});
+const listen=f=>{subs.add(f);setTimeout(f,0);return()=>subs.delete(f)};
+const db={collection:c=>({doc:id=>({set:async v=>{const all=load(c)||{};all[id]=v;save(c,all);emit()}}),
+    onSnapshot:cb=>listen(()=>{const all=load(c)||{};cb({docs:Object.entries(all).map(([id,v])=>({id,data:()=>v}))})})}),
+  doc:p=>({set:async v=>{save(p,v);emit()},onSnapshot:cb=>listen(()=>{const v=load(p);cb({exists:!!v,data:()=>v})})})};
+let uid=load('uid');if(!uid){uid='u'+Math.random().toString(36).slice(2,10);save('uid',uid)}
+const user={id:async()=>uid,isOwner:async()=>false,me:async()=>({id:uid})};
+window.claude={use:async n=>n==='db'?db:n==='user'?user:null};})();
+</script>
+</head>
+<body>
+<section class="stage">
+  <div class="map" id="map" aria-label="خريطة قرية ارماديلو: اسحب للتنقل، وكبّر بالعجلة أو بإصبعين"><canvas id="mapc"></canvas><div id="lbl"></div></div>
+  <div class="mtop"><span class="pill ttl">قرية ارماديلو</span><div id="mhud"></div><span class="pill"><span id="dayN"></span> · <b id="cd" dir="ltr">--:--</b><small class="tag">اليوم التالي يبدأ ١٥:٠٠</small></span><div class="status" id="status" hidden></div><div class="toast" id="toast" hidden></div></div>
+  <div class="zbtns"><button class="zb" id="zin" aria-label="تكبير">+</button><button class="zb" id="zout" aria-label="تصغير">−</button><button class="zb" id="zhome" aria-label="العودة إلى الموقد"><svg viewBox="0 0 24 24" width="22" height="22" shape-rendering="crispEdges"><path d="M10 3h4v4h-4zM10 17h4v4h-4zM3 10h4v4H3zM17 10h4v4h-4zM10 10h4v4h-4z" fill="currentColor"/></svg></button></div>
+  <div class="info" id="info" hidden><b id="infoT"></b><p id="infoP"></p><button class="btn sm" id="infoA" hidden></button></div>
+  <nav class="tbar" aria-label="أدوات القرية" id="tbar"></nav>
+  <aside class="drawer" id="drawer" hidden>
+    <button class="zb dx" id="dClose" aria-label="إغلاق">×</button>
+    <div data-p="vote">
+      <section class="card"><h2>تصويت اليوم: ماذا نبني؟</h2><div class="opts" id="opts"></div><div class="verdict" id="verdict"></div></section>
+      <section class="card"><h2>خزينة القرية</h2><div id="treasury"></div><p class="hint">كل ما يجمعه الأهالي اليوم يدخل الخزينة عند الثالثة عصراً.</p>
+        <p style="margin:12px 0 0;font-weight:700">تبرّع من مخزونك (يكبر قلبك)</p><div class="don" id="donate"></div></section>
+      <section class="card"><h2>قطف التمر</h2><p style="margin:0 0 12px">التقط التمر والماء والطين للقرية خلال 20 ثانية، وابتعد عن العقارب. تكسب درهماً عن كل ما تلتقطه.</p>
+        <div class="row"><button class="btn" id="play">العب الآن</button><span id="plays" class="hint" style="margin:0"></span></div></section>
+      <section class="card"><h2>سجلّ القرية</h2><ul class="log" id="log"></ul></section>
+    </div>
+    <div data-p="work">
+      <section class="card"><h2>العمل</h2><div id="workP"></div></section>
+    </div>
+    <div data-p="quests"><section class="card"><h2>مهام اليوم</h2><div id="questP"></div></section></div>
+    <div data-p="me" id="meP"></div>
+    <div data-p="shop"><section class="card"><h2>سوق القرية</h2><div id="shopP"></div></section></div>
+    <div data-p="people">
+      <section class="card"><h2>أهل القرية</h2><ul class="people" id="people"></ul></section>
+      <section class="card" id="invSec" hidden><h2>ادعُ أصدقاءك</h2>
+        <p style="margin:0 0 10px">من يدخل القرية برابطك يُحسب لك. 3 دعوات تجعلك «وجيهاً»، و10 تجعلك «شيخ القرية».</p>
+        <div class="row"><input class="link" id="inv" readonly aria-label="رابط الدعوة"><button class="btn" id="copy">انسخ</button></div>
+        <div class="row" style="margin-top:12px"><span class="big" id="invN">٠</span><span id="invT" class="hint" style="margin:0"></span></div></section>
+    </div>
+  </aside>
+</section>
+
+<div class="talk" id="talk" hidden role="dialog" aria-modal="true" aria-labelledby="tkName"><div class="tkWrap">
+  <div class="tkPort" id="tkPort"></div>
+  <div class="tkBox" id="tkBox"><div class="tkName" id="tkName"></div><p class="tkText" id="tkText" aria-live="polite"></p><p class="tkSub" id="tkSub" hidden></p><span class="tkMore" id="tkMore" hidden>▼</span>
+    <div class="tkBtns"><button class="btn" id="tkA" hidden></button><button class="btn ghost" id="tkX">مع السلامة</button></div></div>
+</div></div>
+
+<div class="modal" id="join" hidden><form class="box" id="joinF">
+  <h2 id="jT">اصنع شخصيتك</h2><p class="hint" style="margin:0" id="jS">اختر اسمك وشكلك في قرية ارماديلو. تختار مهنتك لاحقاً من «العمل».</p>
+  <div class="maker"><canvas id="jPrev" width="9" height="14" aria-label="معاينة الشخصية"></canvas><div>
+    <label class="f" for="nm" style="margin-top:0">اسمك في القرية</label><input class="in" id="nm" maxlength="16" required placeholder="مثلاً: أبو سالم">
+    <label class="f">لون البشرة</label><div class="sw" id="swS"></div>
+    <label class="f">الثوب</label><div class="sw" id="swC"></div>
+    <label class="f">غطاء الرأس</label><div class="sw" id="swH"></div>
+  </div></div>
+  <div class="row" style="margin-top:18px"><button class="btn" type="submit" id="jGo">ادخل القرية</button><button class="btn ghost" type="button" id="skip">أتفرّج فقط</button></div>
+</form></div>
+
+<div class="modal" id="wgame" hidden><div class="box">
+  <div class="hud"><b id="wT"></b><span id="wInfo"></span></div>
+  <canvas id="wc" width="160" height="134" aria-label="لعبة العمل: انقر أو اضغط المسافة"></canvas>
+  <p class="hint" id="wHint" style="margin:8px 0 0"></p>
+  <div id="wEnd" hidden style="margin-top:10px;text-align:center"><div id="wPct" style="font:700 46px/1 'Reem Kufi',sans-serif;color:var(--accent)"></div><div id="wRate" style="font:700 19px 'Reem Kufi',sans-serif;margin:4px 0"></div><p id="wRes" style="margin:0;font-weight:500"></p></div>
+  <div class="row" style="margin-top:12px"><button class="btn ghost" id="wClose">إغلاق</button></div>
+</div></div>
+
+<div class="modal mjl" id="majlisIn" hidden role="dialog" aria-modal="true" aria-labelledby="mjT"><div class="box mjBox">
+  <div class="hud"><b id="mjT">مجلس ارماديلو</b><span>في ضيافة المقرود</span></div>
+  <canvas id="mjc" width="192" height="120" aria-label="داخل المجلس: المقرود جالس كالشيخ في صدر المجلس، والفوضى في كل مكان: مساند مبعثرة ودلّة مقلوبة وقهوة مسكوبة وقط يركض وصقر يطير"></canvas>
+  <p class="hint" style="margin:8px 0 0">انقر على المقرود لتتحدّث معه.</p>
+  <div class="row" style="margin-top:10px"><button class="btn" id="mjTalk">تحدّث مع المقرود</button><button class="btn ghost" id="mjOut">اخرج من المجلس</button></div>
+</div></div>
+
+<div class="modal" id="game" hidden><div class="box">
+  <div class="hud"><span id="gTime">20</span><span id="gScore"></span></div>
+  <canvas id="cv" width="160" height="134" aria-label="لعبة قطف التمر: حرّك السلة بالإصبع أو بالأسهم"></canvas>
+  <div id="gEnd" hidden style="margin-top:12px;text-align:center"><div id="gPct" style="font:700 52px/1 'Reem Kufi',sans-serif;color:var(--accent)"></div><div id="gRate" style="font:700 20px 'Reem Kufi',sans-serif;margin:4px 0"></div><div class="bar" style="height:12px;margin:8px 0"><i id="gBar" style="width:0"></i></div><p id="gRes" style="margin:0;font-weight:500"></p><p class="hint" style="margin:6px 0 0">تُغلق اللعبة تلقائياً…</p></div>
+  <div class="row" style="margin-top:12px"><button class="btn ghost" id="gClose">إغلاق</button></div>
+</div></div>
+
+<script>
+{
+const DAY=864e5,OFF=432e5,INVITE_BASE='https://claude.ai/artifact/S8QYsQf568PjR67NSmPDda';
+const dayId=(t=Date.now())=>Math.floor((t-OFF)/DAY);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(Number(n)||0).toLocaleString('ar-KW');
+const cl=o=>JSON.parse(JSON.stringify(o));
+const RK=['t','m','c'],RES={t:'تمر',m:'ماء',c:'طين',w:'خشب',i:'حديد',o:'فحم'};
+/* pixel icons from character grids */
+const pix=(rows,pal)=>{let s='';rows.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!=='.')s+=`<rect x="${i}" y="${j}" width="1.02" height="1.02" fill="${pal[ch]}"/>`}));return`<svg viewBox="0 0 ${Math.max(...rows.map(r=>r.length))} ${rows.length}" shape-rendering="crispEdges" aria-hidden="true">${s}</svg>`};
+const PI={
+bolt:pix([".....KKKK","....KYWYK","...KYWYK.","..KYYYK..",".KYYYYKKK","KYYYYYYYK","KKKKYYYK.","...KYYK..","..KYYK...",".KYK.....","KKK......"],{K:'#6b3a0a',Y:'#ffc81e',W:'#fff3a8'}),
+shovel:pix([".WWW.","..W..","..W..","..W..","..W..",".GHG.","GGHGG","GGGGG","GGGGG",".GGG.","..G.."],{G:'#9aa3ab',H:'#c9d1d8',W:'#8a5a2b'}),
+ironx:pix(["...GGGG...","..GRGGRG..",".GGGRGGGG.","GRGGGGRRGG","GGGRRGGGRG","GGGGGGRGGG",".GRGGGGGG.","..GGGRGG.."],{G:'#8c8f94',R:'#c0632f'}),
+coalx:pix(["...KKKK...","..KkKKKK..",".KKKKKkKK.","KKkKKKKKKK","KKKKKkKKkK","KkKKKKKKKK",".KKKkKKKK.","..KKKKKK.."],{K:'#1f1b18',k:'#7a746c'}),
+pot:pix(["..BBBBB..",".KKKKKKK.","KKSSSSSKK","KKKKKKKKK",".KKKKKKK.","..F.F.F..",".FYFYFYF."],{B:'#bbbbbb',K:'#3a3a3a',S:'#c58b5c',F:'#e8742a',Y:'#ffd25e'}),
+coin:pix(["..GGGG..",".GYYYYG.","GYYGGYYG","GYGYYYYG","GYGYYYYG","GYYGGYYG",".GYYYYG.","..GGGG.."],{G:'#9a6a0c',Y:'#f2c94c'}),
+axe:pix(["......GG..",".....GGGG.","....GGGGG.","....WGGG..","...W......","..W.......",".W........","W........."],{G:'#8f98a1',W:'#8a5a2b'}),
+pick:pix(["..GGGGGG..",".G..WW..G.","G...W....G","....W.....","...W......","...W......","..W.......","..W......."],{G:'#7d848c',W:'#8a5a2b'}),
+bucket:pix([".BBBBBB.","B......B","WWWWWWWW","WLLLLLLW",".WLLLLW.",".WLLLLW.","..WWWW.."],{B:'#5e3b1e',W:'#9a6a3c',L:'#2a93b8'}),
+date:pix(["...GG...","..G.....","..DDD...",".DDDDD..",".DLDDD..",".DDDDD..","..DDD..."],{G:'#4f7d2c',D:'#6b3a1a',L:'#a0612e'}),
+wood:pix([".BBBBBBB.","BRRBLLLLB","BRRBLLLLB",".BBBBBBB."],{B:'#5e3b1e',R:'#d9a873',L:'#9a6a3c'}),
+clay:pix(["CCCCCCCC","CcCCCcCC","CCCCCCCC","DDDDDDDD"],{C:'#c98b55',c:'#e0a874',D:'#8f5a32'}),
+water:pix(["...L...","..LL...",".LLLL..","LLLHLL.","LLLLLL.",".LLLL.."],{L:'#2a93b8',H:'#9ad6ea'}),
+arm:pix(["..SSS.....",".SSSSS....",".SS.SS....","....SS....","....SSSSS.","...SSSSSSS","..SSSSSSSS","..SSSSSSS.","...SSSSS.."],{S:'#e0a070'}),
+hand:pix(["..S.S.S...","..S.S.S.S.","..S.S.S.S.","..SSSSSSS.","S.SSSSSSS.","SSSSSSSSS.",".SSSSSSS..","..SSSSS...","..SSSSS..."],{S:'#e0a070'}),
+eye:pix(["...KKKK...",".KK.WW.KK.","K..WBBW..K","K.WBKKBW.K","K..WBBW..K",".KK.WW.KK.","...KKKK..."],{K:'#3a2414',W:'#ffffff',B:'#3aa6c4'}),
+heart:pix([".RR...RR.","RRRR.RRRR","RWRRRRRRR","RRRRRRRRR",".RRRRRRR.","..RRRRR..","...RRR...","....R...."],{R:'#d6303a',W:'#ff9aa0'}),
+clover:pix(["..GG.GG..",".GGGGGGG.",".GGGGGGG.","..GGGGG..",".GGGGGGG.",".GGGGGGG.","..GG.GG..","....G....","....G...."],{G:'#3f9a3a'}),
+coffee:pix(["..S.S...","...S.S..","WWWWWW..","WCCCCWWW","WCCCCW.W","WCCCCWWW",".WWWW..."],{S:'#bbbbbb',W:'#f4efe4',C:'#6b3a1a'}),
+charm:pix(["..BBBB..",".BBBBBB.","BBWWWWBB","BBWKKWBB","BBWKKWBB","BBWWWWBB",".BBBBBB.","..BBBB.."],{B:'#2a6fd6',W:'#ffffff',K:'#132a4a'}),
+vote:pix(["...WWWW...","...WKKW...","...WWWW...","BBBBBBBBBB","BKKKKKKKKB","BBBBBBBBBB","BBBBBBBBBB","BBBBBBBBBB"],{W:'#fbf1dc',K:'#3a2414',B:'#9a6a3c'}),
+head:pix(["..WWW..",".WWWWW.",".WSSSW.",".WSSSW.","..TTT..",".TTTTT.","TTTTTTT"],{W:'#f4efe4',S:'#c58b5c',T:'#0e8f86'}),
+scroll:pix([".PPPPPP.","PGPKKKKP","PPPPPPPP","PGPKKKKP","PPPPPPPP","PRPKKKKP",".PPPPPP."],{P:'#f1d3a4',G:'#2e7d32',K:'#5e3b1e',R:'#c23b2e'}),
+iron:pix(["..GGGG..",".GRGGRG.","GGGRGGGG","GRGGGRRG","GGGRGGGG",".GGGGRG."],{G:'#8c8f94',R:'#b5562e'}),
+coal:pix(["..KKKK..",".KkKKKK.","KKKKkKKK","KkKKKKKK","KKKKKkKK",".KKKKKK."],{K:'#2a2622',k:'#6b6660'}),
+mpick:pix(["..GGGGGG..",".G..WW..G.","G...W....G","....W.....","...W......","...W......","..W.......","..W......."],{G:'#5e6a75',W:'#6b3f1f'}),
+people:pix(["..SS...SS.","..SS...SS.",".TTTT.RRRR",".TTTT.RRRR",".TTTT.RRRR",".T..T.R..R"],{S:'#c58b5c',T:'#0e8f86',R:'#b4532a'})};
+const ICON={t:PI.date,m:PI.water,c:PI.clay,w:PI.wood,i:PI.iron,o:PI.coal};
+/* four trades, each levelled 1-50; the title changes every 10 levels */
+const TRADES={w:{n:'الحطابة',ti:['حطّاب مبتدئ','حطّاب','حطّاب ماهر','معلّم الحطابة','شيخ الحطّابين','أسطورة النخيل']},
+t:{n:'جني التمر',ti:['جانٍ مبتدئ','جاني التمر','فلّاح ماهر','معلّم الفلاحة','شيخ الفلاحين','أسطورة الرطب']},
+c:{n:'حفر الطين',ti:['حفّار مبتدئ','حفّار طين','طيّان ماهر','معلّم الطين','شيخ البنّائين','أسطورة الطين']},
+i:{n:'التعدين',ti:['منقّب مبتدئ','منقّب','عامل منجم','معلّم التعدين','شيخ المنقّبين','أسطورة المنجم']},
+m:{n:'السقاية',ti:['سقّاء مبتدئ','سقّاء','سقّاء ماهر','معلّم السقاية','شيخ السقّائين','أسطورة الواحة']}};
+const needXP=L=>8+L*2;
+function jl(xp){xp=Number(xp)||0;let L=1;while(L<50&&xp>=needXP(L)){xp-=needXP(L);L++}return{L,rest:xp,need:L<50?needXP(L):1}}
+const jtitle=(k,L)=>TRADES[k].ti[L>=50?5:Math.floor(L/10)];
+function mainTitle(n){let best=null,bl=1;for(const k in TRADES){const L=jl(n.jobs[k]).L;if(L>bl){bl=L;best=k}}return best?jtitle(best,bl):'قروي'}
+const hms=ms=>{ms=Math.max(0,ms);const h=Math.floor(ms/36e5),m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;return`${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`};
+const SKIN=['#f1c9a5','#ddaa80','#c58b5c','#9a6440','#6a4128'];
+const CLOTH=['#f4efe4','#d8c3a0','#8a8f96','#7a4a22','#1f6f78','#7a1f2b','#2e2a27'];
+const HEAD=[{n:'غترة بيضاء',c:'#f4efe4'},{n:'شماغ أحمر',c:'#c23b2e',p:'#f4efe4'},{n:'شعر أسود',c:'#2a1a10'},{n:'غترة رمادية',c:'#b9b4aa'}];
+const STATS=[{k:'b',n:'القوة',d:'طاقة أكثر. الحطب والماء والبناء',ic:PI.arm},{k:'h',n:'المهارة',d:'حصاد أكثر من كل عمل. حفر الطين',ic:PI.hand},{k:'w',n:'الفطنة',d:'جني التمر وقطف التمر في اللعبة',ic:PI.eye},{k:'he',n:'القلب',d:'يكبر حين تساعد قريتك',ic:PI.heart},{k:'l',n:'الحظ',d:'ضربات حظ تضاعف الحصاد. التمائم ترفعه',ic:PI.clover}];
+const HL=[null,{n:'خيمة صغيرة'},{n:'خيمة كبيرة',cost:{w:20,coin:40},ms:126e5},{n:'بيت طين',cost:{w:40,c:60,i:5,coin:100},ms:252e5},{n:'بيت بشرفة وجمل',cost:{w:80,c:120,i:20,o:15,coin:250},ms:504e5}];
+const durTxt=ms=>{const h=Math.floor(ms/36e5),m=Math.round(ms/6e4)%60;return`${fmt(h)} ساعة${m?` و${fmt(m)} دقيقة`:''}`};
+const SHOP=[{k:'t',sell:1,buy:2},{k:'m',sell:1,buy:2},{k:'w',sell:2,buy:4},{k:'c',sell:1,buy:3},{k:'i',sell:4},{k:'o',sell:3}];
+const SPECIAL=[{id:'coffee',n:'دلّة قهوة',d:'تعيد لك ٨ من الطاقة',price:6,ic:PI.coffee},{id:'charm',n:'تميمة الحظ',d:'ترفع حظك درجة',price:30,ic:PI.charm}];
+const POND={x:-13.4,y:-13.4,r:2.5},PIT={x:-10.2,y:-15.9},MINE={x:31,y:-26},EDGE=44;
+const B=[
+{id:'well',n:'البئر',d:'ماء عذب داخل السور. يزيد ما تملؤه من الماء.',cost:{t:20,m:0,c:60},days:3,gx:2.8,gy:-2.8,r:1},
+{id:'palms',n:'بستان النخيل',d:'نخيل إضافي حول الواحة. يزيد حصاد الحطب والتمر.',cost:{t:40,m:60,c:0},days:3,gx:POND.x,gy:POND.y,r:4.5},
+{id:'souk',n:'السوق',d:'بسطات للتمر والبهارات.',cost:{t:80,m:40,c:60},days:4,gx:5.2,gy:-5.2,r:2},
+{id:'tower',n:'البرجيل',d:'برج الرياح يبرّد البيوت.',cost:{t:20,m:40,c:120},days:4,gx:5.2,gy:2.4,r:1.1},
+{id:'majlis',n:'المجلس',d:'بيت شَعر كبير للسمر وحكايات المساء.',cost:{t:60,m:60,c:100},days:5,gx:-4.6,gy:4.4,r:2.4},
+{id:'fort',n:'القلعة',d:'سور وأبراج تحيط بقلب القرية، وبيوت الأهالي خارجها.',cost:{t:100,m:80,c:200},days:6,gx:0,gy:0,r:8}];
+const BY=Object.fromEntries(B.map(b=>[b.id,b]));
+const WORKS=[{id:'wood',k:'w',n:'احتطب',st:'b',ic:PI.axe,at:[-10.2,-12.5],hint:'انقر (أو اضغط المسافة) حين يكون المؤشر في المنطقة الخضراء لتضرب الجذع بالفأس. ست ضربات.'},
+{id:'dates',k:'t',n:'اجنِ التمر',st:'w',ic:PI.date,at:[-12.6,-10.1],hint:'انقر على عذوق التمر حين تنضج وتلمع، قبل أن تسقط.'},
+{id:'clay',k:'c',n:'احفر الطين',st:'h',ic:PI.shovel,at:[-9.3,-15.0],hint:'انقر بسرعة لتحفر، وتوقّف حين يظهر الحجر وإلا خسرت من حفرك.'},
+{id:'water',k:'m',n:'املأ القربة',st:'b',ic:PI.bucket,at:[-11.3,-11.3],hint:'اضغط مطوّلاً لتصبّ الماء، وارفع إصبعك حين يصل الماء إلى الشريط الأخضر. ثلاث قِرَب.'},
+{id:'iron',k:'i',tr:'i',n:'استخرج الحديد',st:'b',ic:PI.ironx,at:[28.6,-24.6],far:1,hint:'دائرة تضيق حول عِرق الحديد: انقر حين تلامس الدائرة الذهبية. ست ضربات بالمعول.'},
+{id:'coal',k:'o',tr:'i',n:'استخرج الفحم',st:'b',ic:PI.coalx,at:[31.4,-23.4],far:1,hint:'دائرة تضيق حول عِرق الفحم: انقر حين تلامس الدائرة الذهبية. ست ضربات بالمعول.'}];
+
+let OWNER=false,db=null,user=null,myId=null,people={},village=null,solo=false,loaded=false,queue=Promise.resolve(),curDay=dayId(),QTY=1;
+const invFrom=(location.hash.match(/^#inv-([a-z0-9]{4,12})$/)||[])[1]||null;
+const td=(p,d=dayId())=>p?.days?.[d]||{r:{t:0,m:0,c:0},p:0,v:null};
+const sumDay=d=>{const r={t:0,m:0,c:0},votes={};for(const p of Object.values(people)){const x=p?.days?.[d];if(!x)continue;for(const k of RK)r[k]+=Math.max(0,Number(x.r?.[k])||0);if(x.v&&BY[x.v])votes[x.v]=(votes[x.v]||0)+1}return{r,votes}};
+const builtSet=v=>new Set((v?.built||[]).map(b=>b.b));
+const options=(d,set)=>{const u=B.filter(b=>!set.has(b.id)),o=[];for(let i=0;i<Math.min(3,u.length);i++)o.push(u[(d+i)%u.length]);return o};
+const winner=(opts,votes)=>{let best=null,bv=0;for(const o of opts){const n=votes[o.id]||0;if(n>bv){bv=n;best=o}}return best};
+const status=m=>{const s=$('#status');s.textContent=m;s.hidden=!m};
+const dayLabel=d=>new Date(d*DAY+OFF).toLocaleDateString('ar-KW',{weekday:'long',day:'numeric',month:'long',timeZone:'Asia/Kuwait'});
+/* player state */
+const lvl=x=>1+Math.floor((Number(x)||0)/10);
+const num=v=>Math.max(0,Number(v)||0);
+function norm(p){p=p||{};const inv={coin:20,t:0,m:0,c:0,w:0,i:0,o:0,...(p.inv||{})},st={b:0,h:0,w:0,he:0,l:0,...(p.st||{})};for(const k in inv)inv[k]=num(inv[k]);for(const k in st)st[k]=num(st[k]);
+  const jobs={w:0,t:0,c:0,m:0,i:0,...(p.jobs||{})};for(const k in jobs)jobs[k]=num(jobs[k]);
+  const lk=p.look||{};return{...p,look:{s:SKIN[lk.s]?lk.s:2,c:CLOTH[lk.c]?lk.c:0,h:HEAD[lk.h]?lk.h:0},inv,st,jobs,lv:Math.min(4,Math.max(1,Math.floor(num(p.lv))||1)),help:p.help&&typeof p.help==='object'?p.help:{},build:p.build&&p.build.to?p.build:null,npc:p.npc&&typeof p.npc==='object'?p.npc:{},days:p.days||{}}}
+/* own-house construction: helpers each shave 1% of the time left, recorded in the helper's own doc */
+function buildEnd(id,p){const b=p?.build;if(!b)return 0;let e=num(b.e);for(const q of Object.values(people)){const h=q?.help?.[id];if(h&&h.bs===b.s)e-=num(h.ms)}return e}
+const building=(id,p)=>!!p?.build&&buildEnd(id,p)>Date.now();
+const effLv=(id,p)=>{const n=norm(p);return n.build&&buildEnd(id,n)<=Date.now()?Math.min(4,n.build.to):n.lv};
+const maxE=n=>18+2*lvl(n.st.b),REG=18e5;
+function energy(n){const m=maxE(n),en=n.en;if(!en)return m;return Math.min(m,num(en.e)+Math.floor((Date.now()-num(en.t))/REG))}
+/* spend or add energy while keeping the progress toward the next regenerated point */
+function setEnergy(n,v){const m=maxE(n),en=n.en,now=Date.now();let t=now;if(en&&energy(n)<m){t=num(en.t)+Math.floor((now-num(en.t))/REG)*REG}n.en={e:Math.max(0,Math.min(m,v)),t}}
+/* cooking fire: unlocked by the first house upgrade; a meal takes 10 hours and gives 10 energy */
+const COOK_MS=36e6,COOK_E=10,COOK_COST={t:3,w:2};
+const hasFire=n=>n.lv>=2;
+const meN=()=>people[myId]?norm(cl(people[myId])):null;
+
+async function saveVillage(v){village=v;render();if(solo)return;try{await db.doc('village/main').set(v)}catch(e){}}
+function saveMe(p){const d=dayId();for(const k of Object.keys(p.days||{}))if(+k<d-8)delete p.days[k];people[myId]=p;render();if(solo)return;
+  queue=queue.then(()=>db.collection('villagers').doc(myId).set(p)).catch(()=>status('لم يُحفظ آخر تغيير، جرّب مرة أخرى.'))}
+async function resolve(){const today=dayId();
+  if(!village){await saveVillage({treasury:{t:0,m:0,c:0},built:[],log:[],last:today-1,start:today,proj:null});return}
+  if(village.last>=today-1)return;const v=cl(village);v.treasury=v.treasury||{t:0,m:0,c:0};v.built=v.built||[];v.proj=v.proj||null;
+  const lg=e=>{v.log=[e,...(v.log||[])].slice(0,30)};
+  for(let d=v.last+1;d<today;d++){const{r,votes}=sumDay(d);for(const k of RK)v.treasury[k]=(v.treasury[k]||0)+r[k];
+    if(v.proj){if(d+1>=v.proj.e){v.built.push({b:v.proj.b,d:v.proj.e});lg({d:v.proj.e,b:v.proj.b,k:'done'});v.proj=null}continue}
+    const w=winner(options(d,busySet(v)),votes);if(!w)continue;const ok=RK.every(k=>v.treasury[k]>=w.cost[k]);
+    if(ok){for(const k of RK)v.treasury[k]-=w.cost[k];v.proj={b:w.id,s:d+1,e:d+1+w.days};lg({d,b:w.id,k:'start'})}else lg({d,b:w.id,k:'short'})}
+  v.last=today-1;await saveVillage(v)}
+function busySet(v){const s=builtSet(v);if(v?.proj)s.add(v.proj.b);return s}
+
+/* ---------- scene: pixel-art overhead map ---------- */
+const hash=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+const TW=30,TH=17,SQ=Math.SQRT2,K=8,ART=3,X0=-2680,Y0=-1600,WW=5360,WH=3180;
+const P=(x,y)=>[(x-y)*TW,(x+y)*TH];
+const toGrid=(X,Y)=>[(X/TW+Y/TH)/2,(Y/TH-X/TW)/2];
+const lift=(p,h)=>[p[0],p[1]-h];
+const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+const pts=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+const poly=(a,f,x='')=>`<polygon points="${pts(a)}" fill="${f}" ${x}/>`;
+const MUD=['#e9bf86','#cf9159','#ad7140'],MUDL=['#f1d3a4','#dcaa76','#bb8752'],WOOD=['#9a6a3c','#7a4f2a','#5e3b1e'],STONE=['#dccdae','#bba989','#998763'],DARK='#3a2414';
+function box(x,y,a,b,h,c,z=0){const T=lift(P(x-a,y-b),z),R=lift(P(x+a,y-b),z),Bt=lift(P(x+a,y+b),z),L=lift(P(x-a,y+b),z);
+  return poly([L,Bt,lift(Bt,h),lift(L,h)],c[1])+poly([Bt,R,lift(R,h),lift(Bt,h)],c[2])+poly([lift(T,h),lift(R,h),lift(Bt,h),lift(L,h)],c[0])}
+function face(side,x,y,a,b,h,z,u0,u1,v0,v1,f){const A=side==='L'?P(x-a,y+b):P(x+a,y+b),C=side==='L'?P(x+a,y+b):P(x+a,y-b);
+  const q=(u,v)=>[A[0]+(C[0]-A[0])*u,A[1]+(C[1]-A[1])*u-z-v*h];return poly([q(u0,v0),q(u1,v0),q(u1,v1),q(u0,v1)],f)}
+const shadow=(x,y,r)=>{const p=P(x+.35,y+.35);return`<ellipse cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" rx="${(r*TW*SQ).toFixed(1)}" ry="${(r*TH*SQ).toFixed(1)}" fill="#b98a4e"/>`};
+const palm=(x,y,s)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s})"><ellipse cx="6" cy="2" rx="22" ry="8" fill="#c99d5f"/><path d="M0 0C5-24-5-50 4-74" stroke="#8a5a2b" stroke-width="7" fill="none"/><g fill="#4f7d2c">${[-175,-140,-105,-75,-40,-5].map(a=>`<path d="M4-74q28-14 48 7q-24-7-48-7z" transform="rotate(${a} 4 -74)"/>`).join('')}</g><g fill="#7da447">${[-155,-90,-25].map(a=>`<path d="M4-74q22-10 36 6q-18-6-36-6z" transform="rotate(${a} 4 -74)"/>`).join('')}</g><circle cx="4" cy="-70" r="5" fill="#8a4a1a"/></g>`;
+const gpalm=(x,y,s)=>{const p=P(x,y);return palm(p[0],p[1],s)};
+/* black goat-hair tent: n peaks along the ridge */
+function tent(x,y,a,b,hb,rh,n,pk){const L=lift(P(x-a,y+b),hb),Bp=lift(P(x+a,y+b),hb),R=lift(P(x+a,y-b),hb),T=lift(P(x-a,y-b),hb),r1=P(x-a+.12,y),r2=P(x+a-.12,y),N=n*2,ridge=[];
+  for(let i=0;i<=N;i++)ridge.push(lift(mix(r1,r2,i/N),rh+(i%2?pk:0)));const rev=[...ridge].reverse();
+  const mid=ridge.map((p,i)=>mix(mix(L,Bp,i/N),p,.5)),lo=ridge.map((p,i)=>mix(mix(L,Bp,i/N),p,.22));
+  const door=[mix(L,Bp,.4),mix(L,Bp,.6),mix(mix(L,Bp,.5),ridge[n],.55)];
+  return box(x,y,a,b,hb,['#2a1d15','#3b2a20','#24180f'])+poly([T,R,...rev],'#22170f')+poly([L,Bp,...rev],'#3d2c21')+poly([Bp,R,ridge[N]],'#2a1d15')+
+    `<polyline points="${pts(mid)}" fill="none" stroke="#d8c3a0" stroke-width="3"/><polyline points="${pts(lo)}" fill="none" stroke="#a8323a" stroke-width="3"/>`+poly(door,'#120a05')}
+const rug=(x,y,a,b,c)=>poly([P(x-a,y-b),P(x+a,y-b),P(x+a,y+b),P(x-a,y+b)],c,'stroke="#e9c46a" stroke-width="3"');
+const camel=(x,y)=>{const p=P(x,y);return`<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})"><ellipse cy="2" rx="18" ry="5" fill="#b98a4e"/><path d="M-9 0v-15M-4 0v-15M6 0v-15M11 0v-15" stroke="#a57440" stroke-width="3.5"/><ellipse cx="1" cy="-20" rx="15" ry="7" fill="#c9965a"/><ellipse cx="3" cy="-26" rx="8" ry="7" fill="#d4a468"/><path d="M-12-21q-7-9-7-18" stroke="#c9965a" stroke-width="6" fill="none"/><ellipse cx="-22" cy="-39" rx="7" ry="4" fill="#c9965a"/><rect x="-4" y="-30" width="13" height="7" fill="#a8323a"/><rect x="-4" y="-25" width="13" height="2" fill="#e9c46a"/><rect x="-24" y="-41" width="2" height="2" fill="#2a170b"/></g>`};
+const BLD={
+tower:(x,y)=>({h:92,s:shadow(x,y,1.3)+box(x,y,1,1,30,MUDL)+face('L',x,y,1,1,30,0,.42,.6,0,.6,WOOD[2])+box(x-.3,y-.3,.5,.5,54,MUD,30)+[.18,.43,.68].map(u=>face('L',x-.3,y-.3,.5,.5,54,30,u,u+.14,.5,.92,DARK)+face('R',x-.3,y-.3,.5,.5,54,30,u,u+.14,.5,.92,DARK)).join('')}),
+well:(x,y)=>{const p=P(x,y);return{h:64,s:shadow(x,y,1)+`<g transform="translate(${p[0]} ${p[1]})"><path d="M-22-18V0A22 10 0 0 0 22 0V-18z" fill="${STONE[1]}"/><path d="M0-8V10A22 10 0 0 0 22 0V-18z" fill="${STONE[2]}"/><ellipse cy="-18" rx="22" ry="10" fill="${STONE[0]}"/><ellipse cy="-18" rx="15" ry="6.5" fill="#2a7fa0"/><path d="M-17-20V-50M17-20V-50" stroke="${WOOD[1]}" stroke-width="5"/><path d="M-17-46H17" stroke="${WOOD[2]}" stroke-width="4"/><path d="M0-46v14" stroke="${DARK}" stroke-width="3"/><rect x="-5" y="-34" width="10" height="8" fill="${WOOD[0]}"/><path d="M-26-48L0-62L0-36z" fill="#c2603a"/><path d="M0-36L26-48L0-62z" fill="#8f4222"/></g>`}},
+souk:(x,y)=>{const st=[[-1.1,-.4,'#c2603a'],[.5,-1.3,'#d9a21b'],[.2,.9,'#0e8f86'],[1.5,.1,'#b4532a']].sort((a,b)=>a[0]+a[1]-b[0]-b[1]);
+  return{h:52,s:shadow(x,y,2)+st.map(([dx,dy,c])=>{const sx=x+dx,sy=y+dy,top=lift(P(sx,sy),14),g=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>P(sx+i*.6,sy+j*.5));
+    return box(sx,sy,.6,.5,14,WOOD)+g.map(p=>`<line x1="${p[0].toFixed(1)}" y1="${(p[1]-14).toFixed(1)}" x2="${p[0].toFixed(1)}" y2="${(p[1]-30).toFixed(1)}" stroke="${WOOD[2]}" stroke-width="3"/>`).join('')+
+    [[-6,0],[4,-3],[2,4]].map(([ox,oy],i)=>`<circle cx="${(top[0]+ox).toFixed(1)}" cy="${(top[1]+oy).toFixed(1)}" r="4" fill="${['#6b3a1a',c,'#e8742a'][i]}"/>`).join('')+box(sx,sy,.75,.65,5,['url(#stripe)',c,'#5e3b1e'],30)}).join('')}},
+majlis:(x,y)=>({h:62,s:shadow(x,y,2.6)+rug(x+.2,y+2.3,1.5,.55,'#a8323a')+tent(x,y,2.3,1.5,12,36,3,11)+[-.9,0,.9].map(d=>box(x+d,y+2.3,.25,.18,5,['#e9c46a','#c9a043','#a8842f'])).join('')}),
+palms:(x,y)=>{let s='';const A=[];for(let i=0;i<9;i++){const a=i/9*6.283+.3;if(Math.abs(a-.785)<.5||Math.abs(a-5.62)<.55)continue;A.push([x+Math.cos(a)*(POND.r+2.3),y+Math.sin(a)*(POND.r+2.3),.95])}
+  A.sort((p,q)=>p[0]+p[1]-q[0]-q[1]);for(const[a,b,c]of A)s+=gpalm(a,b,c);return{h:96,s}}};
+function fortItems(ghost){const it=[],op=ghost?'opacity=".4"':'',seg=(x,y,a,b,h,c)=>it.push({d:x+y,s:`<g ${op}>${box(x,y,a,b,h,c)}</g>`});
+  for(let i=-K+.5;i<K;i++){if(Math.abs(i)<1.6)continue;seg(i,-K,.5,.3,24,MUD);seg(i,K,.5,.3,24,MUD);seg(-K,i,.3,.5,24,MUD);seg(K,i,.3,.5,24,MUD)}
+  for(const[x,y]of[[-K,-K],[K,-K],[-K,K],[K,K]])seg(x,y,.85,.85,46,MUDL);
+  for(const[x,y]of[[-1.6,-K],[1.6,-K],[-1.6,K],[1.6,K],[-K,-1.6],[-K,1.6],[K,-1.6],[K,1.6]])seg(x,y,.55,.55,36,MUDL);return it}
+const hearth=()=>{const p=P(0,0);return`<g transform="translate(${p[0]} ${p[1]})">${Array.from({length:10},(_,i)=>{const a=i/10*6.283;return`<ellipse cx="${(Math.cos(a)*24).toFixed(1)}" cy="${(Math.sin(a)*12).toFixed(1)}" rx="6" ry="4" fill="#9a8a72"/>`}).join('')}<path d="M-12 2l24-8M-12-6l24 8" stroke="${WOOD[1]}" stroke-width="6"/></g>`};
+/* villager homes, 4 levels */
+function vhouse(x,y,lv,col,v){
+  if(lv<=1)return shadow(x,y,.75)+tent(x,y,.75,.55,5,17,1,4);
+  if(lv===2)return shadow(x,y,1.1)+rug(x+.1,y+1.05,.6,.3,col)+tent(x,y,1.05,.8,7,25,2,6);
+  const c=[MUD,MUDL,['#ecc89a','#d49a64','#b27748']][v%3];
+  if(lv===3)return shadow(x,y,1)+box(x,y,.85,.85,30,c)+face('L',x,y,.85,.85,30,0,.38,.62,0,.62,col)+face('R',x,y,.85,.85,30,0,.38,.62,.48,.74,DARK)+face('R',x,y,.85,.85,30,0,0,1,.88,.94,WOOD[2]);
+  return shadow(x,y,1.2)+box(x,y,.95,.95,30,MUDL)+face('L',x,y,.95,.95,30,0,.2,.4,0,.62,col)+face('R',x,y,.95,.95,30,0,.3,.5,.4,.7,DARK)+
+    box(x-.3,y-.3,.65,.65,22,c,30)+face('L',x-.3,y-.3,.65,.65,22,30,.35,.65,0,.8,WOOD[2])+face('R',x-.3,y-.3,.65,.65,22,30,.35,.62,.35,.75,DARK)+
+    box(x+.2,y+.9,.75,.06,7,WOOD,30)+box(x+.9,y+.2,.06,.75,7,WOOD,30)+camel(x+1.55,y-.55)}
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const DECOR=(()=>{const r=mulberry(11),o=[];
+  for(let i=0;i<11;i++){const a=i/11*6.283;if(Math.abs(a-.785)<.45||Math.abs(a-5.62)<.5)continue;o.push({k:'p',x:POND.x+Math.cos(a)*(POND.r+1),y:POND.y+Math.sin(a)*(POND.r+1),s:.7+r()*.3})}
+  for(const[x,y,s]of[[-5,-3,.7],[-3.2,-5.4,.8],[-6,-5.8,.6]])o.push({k:'p',x,y,s});for(const[x,y]of[[-4.2,-4.2],[-6.2,-2.6],[-2.4,-6.4]])o.push({k:'b',x,y,s:.8});
+  for(let i=0;i<420;i++){const x=(r()*2-1)*(EDGE-.6),y=(r()*2-1)*(EDGE-.6),d=Math.max(Math.abs(x),Math.abs(y));if(d<19.3||Math.hypot(x-POND.x,y-POND.y)<7.5||Math.hypot(x-MINE.x,y-MINE.y)<9||Math.abs(x)<1.4||Math.abs(y)<1.4||onMineRoad(x,y))continue;const f=d>30?.35:.5;o.push({k:r()<f?'p':r()<.55?'b':'r',x,y,s:.7+r()*.5})}return o})();
+function onMineRoad(x,y){const ax=9.5,ay=-9.5,bx=MINE.x-2.6,by=MINE.y+2.6,dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy)));return Math.hypot(x-ax-t*dx,y-ay-t*dy)<1.3}
+const decorSvg=d=>{if(d.k==='p')return gpalm(d.x,d.y,d.s);const p=P(d.x,d.y);return d.k==='b'?`<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) scale(${d.s})"><ellipse cx="0" cy="-5" rx="11" ry="7" fill="#8a9a4a"/><ellipse cx="-3" cy="-7" rx="6" ry="4" fill="#a3b35c"/></g>`:`<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) scale(${d.s})"><path d="M-10 0l3-8 9-3 8 5 1 6z" fill="#b39f80"/><path d="M2-11l8 5 1 6-9 0z" fill="#8f7d61"/></g>`};
+const isoCircle=(x,y,r,attrs)=>{const p=P(x,y);return`<ellipse cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" rx="${(r*TW*SQ).toFixed(1)}" ry="${(r*TH*SQ).toFixed(1)}" ${attrs}/>`};
+const SLOTS=(()=>{const o=[];for(let k=0;k<4;k++){const d=11+k*2.2;for(let t=-d;t<d-.1;t+=2.1)for(const[x,y]of[[t,-d],[d,t],[-t,d],[-d,-t]]){if(Math.abs(x)<1.9||Math.abs(y)<1.9||Math.hypot(x-POND.x,y-POND.y)<6.8||Math.hypot(x-PIT.x,y-PIT.y)<2.8)continue;o.push([x,y])}}return o})();
+const GROUND=(()=>{const r=mulberry(5);let s=poly([P(-EDGE,-EDGE),P(EDGE,-EDGE),P(EDGE,EDGE),P(-EDGE,EDGE)],'#e8c68c');
+  for(let i=0;i<170;i++)s+=isoCircle((r()*2-1)*(EDGE-4),(r()*2-1)*(EDGE-4),1+r()*4,`fill="${r()<.5?'#efd39f':'#e0bb7e'}"`);
+  s+=poly([P(-K,-K),P(K,-K),P(K,K),P(-K,K)],'#efd3a0');
+  const road='fill="none" stroke="#f6e3bd"';const L=(a,b,w)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" ${road} stroke-width="${w}"/>`;
+  s+=L(P(-EDGE+.5,0),P(EDGE-.5,0),26)+L(P(0,-EDGE+.5),P(0,EDGE-.5),26)+L(P(9.5,-9.5),P(MINE.x-2.6,MINE.y+2.6),18)+L(P(-9.5,-9.5),P(-11.2,-11.2),20);
+  s+=`<polygon points="${pts([P(-9.5,-9.5),P(9.5,-9.5),P(9.5,9.5),P(-9.5,9.5)])}" ${road} stroke-width="22"/>`;
+  s+=isoCircle(0,0,2.1,'fill="#f6e3bd"');
+  s+=poly(blob(POND.x,POND.y,POND.r+.9,1.15,.9,3,18),'#a8b866')+poly(blob(POND.x,POND.y,POND.r+.25,1.15,.9,9,18),'#2e8fb0')+poly(blob(POND.x+.1,POND.y+.1,POND.r,1.1,.85,4,18),'#3aa6c4')+poly(blob(POND.x-.7,POND.y-.3,POND.r*.45,1.4,.7,5,10),'#6cc3da');
+  for(const[a,rr]of[[2.2,.95],[2.6,1.02],[3.9,1],[4.3,.97],[5.0,1.04]]){const x=POND.x+Math.cos(a)*(POND.r+.25)*rr*1.15,y=POND.y+Math.sin(a)*(POND.r+.25)*rr*.9,p=P(x,y);s+=`<path d="M${p[0]-4} ${p[1]}v-16M${p[0]} ${p[1]}v-22M${p[0]+4} ${p[1]}v-14" stroke="#5d8a32" stroke-width="3"/>`}
+  s+=poly(blob(PIT.x,PIT.y,1.6,1.3,.75,7,14),'#c47b45')+poly(blob(PIT.x,PIT.y,1.15,1.25,.7,8,12),'#9a5530')+poly(blob(PIT.x+.15,PIT.y+.1,.7,1.3,.6,6,10),'#6e3a20')+poly(blob(PIT.x-.5,PIT.y-.2,.3,1.2,.8,12,8),'#d99a62');
+  return s})();
+function blob(cx,cy,r,sx,sy,seed,n){const rr=mulberry(seed),o=[];for(let i=0;i<n;i++){const a=i/n*6.283,k=r*(.8+rr()*.38);o.push(P(cx+Math.cos(a)*k*sx,cy+Math.sin(a)*k*sy))}return o}
+const PITITEMS=[[1.5,-.3],[1.5,.4],[1.9,.05]].map(([dx,dy])=>({d:PIT.x+dx+PIT.y+dy,s:box(PIT.x+dx,PIT.y+dy,.22,.16,6,['#e0a874','#c98b55','#8f5a32'])}));
+const stump=(x,y)=>{const p=P(x,y);return`<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})"><path d="M-12-14V0A12 6 0 0 0 12 0V-14z" fill="#7a4f2a"/><ellipse cy="-14" rx="12" ry="6" fill="#d9a873"/><ellipse cy="-14" rx="6" ry="3" fill="#b98450"/><path d="M2-14l10-22" stroke="#8a5a2b" stroke-width="4"/><path d="M7-40h12v9h-12z" fill="#8f98a1"/></g>`};
+const ladder=(x,y)=>{const a=P(x,y),b=P(x+.3,y-.3);let s=`<line x1="${a[0]}" y1="${a[1]}" x2="${a[0]+12}" y2="${a[1]-66}" stroke="#7a4f2a" stroke-width="4"/><line x1="${b[0]}" y1="${b[1]}" x2="${b[0]+12}" y2="${b[1]-66}" stroke="#7a4f2a" stroke-width="4"/>`;for(let i=1;i<6;i++){const t=i/6;s+=`<line x1="${(a[0]+12*t).toFixed(1)}" y1="${(a[1]-66*t).toFixed(1)}" x2="${(b[0]+12*t).toFixed(1)}" y2="${(b[1]-66*t).toFixed(1)}" stroke="#b98450" stroke-width="3"/>`}return s};
+const jar=(x,y)=>{const p=P(x,y);return`<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})"><ellipse cx="3" cy="1" rx="10" ry="4" fill="#b98a4e"/><ellipse cy="-10" rx="9" ry="11" fill="#b8693e"/><rect x="-5" y="-25" width="10" height="6" fill="#9a5530"/><rect x="-7" y="-12" width="14" height="3" fill="#e9c46a"/></g>`};
+const shovel=(x,y)=>{const p=P(x,y);return`<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})"><path d="M0 0l-4-40" stroke="#8a5a2b" stroke-width="4"/><path d="M-8-44h8v-6h-8z" fill="#5e3b1e"/><path d="M-6 0h12l-2 12h-8z" fill="#8f98a1"/></g>`};
+const LOG=['#d9a873','#9a6a3c','#7a4f2a'];
+const WPROPS=[{d:-22.6,s:stump(-9.6,-13.1)},{d:-21.4,s:box(-9.0,-12.4,.6,.15,7,LOG)+box(-9.0,-12.05,.6,.15,7,LOG)+box(-9.0,-12.22,.6,.15,7,LOG,7)},
+  {d:-22.9,s:ladder(-12.9,-10.0)},{d:-22.0,s:box(-12.0,-10.0,.3,.3,9,['#c9965a','#a57440','#7a5530'])+(()=>{const p=lift(P(-12,-10),9);return[[-5,0],[3,-2],[0,3],[6,2]].map(([a,b])=>`<circle cx="${p[0]+a}" cy="${p[1]+b}" r="3.5" fill="#6b3a1a"/>`).join('')})()},
+  {d:-24.3,s:shovel(-8.8,-15.5)},{d:-22.3,s:jar(-11.0,-11.3)},{d:-22.0,s:jar(-10.7,-11.3)},{d:-22.1,s:jar(-10.85,-11.25)}];
+/* the mine: rocky hills with a timbered entrance, rails, a cart and ore heaps */
+function hill(cx,cy,r,h,seed,c){const rr=mulberry(seed),n=12,base=[];for(let i=0;i<n;i++){const a=i/n*6.283,k=r*(.75+rr()*.45);base.push(P(cx+Math.cos(a)*k,cy+Math.sin(a)*k*.9))}
+  const pk=lift(P(cx,cy),h),faces=[];for(let i=0;i<n;i++){const a=base[i],b=base[(i+1)%n];faces.push({y:(a[1]+b[1])/2,p:[a,b,pk],x:(a[0]+b[0])/2})}
+  faces.sort((a,b)=>a.y-b.y);return poly(base,c[2])+faces.map(f=>poly(f.p,f.x<pk[0]?c[0]:c[1])).join('')}
+const ROCK=['#b7a282','#8f7a5e','#6e5c45'],ROCK2=['#a8937a','#806b52','#5e4d3a'];
+const orePile=(x,y,c1,c2)=>{const p=P(x,y);return`<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})"><ellipse cx="2" cy="2" rx="22" ry="8" fill="#9c8462"/><path d="M-20 0l6-12 8-6 9 2 8 7 6 9z" fill="${c1}"/><path d="M3-16l8 7 6 9H2z" fill="${c2}"/><rect x="-8" y="-10" width="4" height="4" fill="${c2}"/><rect x="6" y="-6" width="4" height="3" fill="${c1}"/></g>`};
+function mineSite(){const M=MINE,it=[];
+  it.push({d:M.x+M.y-6,s:hill(M.x+.2,M.y-4.6,4.2,150,21,ROCK)});it.push({d:M.x+M.y-5,s:hill(M.x+3.6,M.y-1.6,3.6,120,22,ROCK2)});
+  it.push({d:M.x+M.y-4.5,s:hill(M.x-3.6,M.y-2.6,3.2,105,23,ROCK2)});it.push({d:M.x+M.y-3.4,s:hill(M.x-1.1,M.y-.7,2.6,80,24,ROCK)});
+  const e=P(M.x-.6,M.y+1.2);it.push({d:M.x+M.y-2.2,s:`<g transform="translate(${e[0].toFixed(1)} ${e[1].toFixed(1)})"><path d="M-26 4v-34a26 22 0 0 1 52 0v34z" fill="#6e5c45"/><path d="M-18 4v-28a18 16 0 0 1 36 0v28z" fill="#140d08"/><path d="M-21 4v-36M21 4v-36" stroke="#7a4f2a" stroke-width="6"/><path d="M-25-34h50" stroke="#5e3b1e" stroke-width="7"/><rect x="-9" y="-50" width="18" height="10" fill="#e9c46a"/><rect x="-7" y="-48" width="14" height="6" fill="#5e3b1e"/></g>`});
+  const r0=P(M.x-.8,M.y+1.6),r1=P(M.x-3.2,M.y+4),q0=P(M.x-.2,M.y+1.9),q1=P(M.x-2.6,M.y+4.3);let rail=`<line x1="${r0[0]}" y1="${r0[1]}" x2="${r1[0]}" y2="${r1[1]}" stroke="#5a5a5a" stroke-width="3"/><line x1="${q0[0]}" y1="${q0[1]}" x2="${q1[0]}" y2="${q1[1]}" stroke="#5a5a5a" stroke-width="3"/>`;
+  for(let t=0;t<=1;t+=.125){const a=mix(r0,r1,t),b=mix(q0,q1,t);rail=`<line x1="${(a[0]-3).toFixed(1)}" y1="${(a[1]-1).toFixed(1)}" x2="${(b[0]+3).toFixed(1)}" y2="${(b[1]+1).toFixed(1)}" stroke="#7a4f2a" stroke-width="4"/>`+rail}
+  it.push({d:M.x+M.y-1.9,s:rail});
+  it.push({d:M.x+M.y-1.2,s:box(M.x-1.6,M.y+2.9,.45,.32,12,['#5e3b1e','#7a4f2a','#5e3b1e'])+(()=>{const p=lift(P(M.x-1.6,M.y+2.9),12);return[[-6,-2,'#8c8f94'],[2,-3,'#b5562e'],[6,1,'#2a2622'],[-2,2,'#8c8f94']].map(([a,b,c])=>`<rect x="${p[0]+a-3}" y="${p[1]+b-3}" width="7" height="6" fill="${c}"/>`).join('')})()});
+  it.push({d:M.x+M.y-2.6,s:orePile(M.x-2.8,M.y+1.2,'#8c8f94','#b5562e')});it.push({d:M.x+M.y-2,s:orePile(M.x+.9,M.y+2.6,'#2a2622','#55504a')});
+  for(const[x,y]of[[M.x-4.5,M.y+2],[M.x+3,M.y+3.4],[M.x-1,M.y+5.2],[M.x+4.4,M.y+.8]])it.push({d:x+y,s:decorSvg({k:'r',x,y,s:1.3})});
+  return it}
+const MINEITEMS=mineSite();
+let HOME={},TARGETS=[[1.6,1.2]],LABELS=[],FIRES=[];
+const firePit=(x,y)=>{const p=P(x,y);return`<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})">${Array.from({length:7},(_,i)=>{const a=i/7*6.283;return`<ellipse cx="${(Math.cos(a)*11).toFixed(1)}" cy="${(Math.sin(a)*5.5).toFixed(1)}" rx="3.5" ry="2.5" fill="#9a8a72"/>`}).join('')}<path d="M-6 1l12-4M-6-3l12 4" stroke="#7a4f2a" stroke-width="3"/></g>`};
+const scaffold=(x,y,a,h)=>{const c=[P(x-a,y-a),P(x+a,y-a),P(x+a,y+a),P(x-a,y+a)];const L=(p,q,w)=>`<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="${WOOD[0]}" stroke-width="${w}"/>`;
+  let s='';for(const p of c)s+=L(p,lift(p,h),4);for(let i=0;i<4;i++){const p=c[i],q=c[(i+1)%4];s+=L(lift(p,h),lift(q,h),3)+L(lift(p,h*.5),lift(q,h*.5),3)}
+  return s+box(x+a+.3,y+a*.2,.22,.2,9,['#c9965a','#a57440','#7a5530'])+box(x+a*.2,y+a+.35,.3,.12,4,['#e0a874','#c98b55','#8f5a32'])};
+function drawWorld(){const set=builtSet(village),today=dayId(),{votes}=sumDay(today),proj=village?.proj||null,lead=proj?null:winner(options(today,busySet(village)),votes);
+  /* المقرود waits in front of the majlis site, and sits inside the tent once it is built */
+  {const m=typeof NPC_BY!=='undefined'&&NPC_BY.maqrood;if(m){m.hide=set.has('majlis');if(m.hide){m.x=-4.5;m.y=6.05}else{m.x=-4.0;m.y=7.1}}}
+  const items=[...PITITEMS,...WPROPS,...MINEITEMS];LABELS=[];TARGETS=[[1.7,1.3],[-1.5,1.6],...WORKS.filter(w=>!w.far).map(w=>w.at)];
+  for(const b of B){const on=set.has(b.id),pj=!on&&proj&&proj.b===b.id,gh=!on&&(pj||(lead&&lead.id===b.id)),tag=pj?`${b.n} · يُبنى، بقي ${fmt(proj.e-today)} يوم`:gh?`${b.n} · يتصدّر التصويت`:b.n;
+    if(pj){const sc=b.id==='fort'?scaffold(0,K,1.4,40)+scaffold(K,0,1.4,40):b.id==='palms'?'':scaffold(b.gx,b.gy,Math.min(b.r,2.2),50);items.push({d:b.gx+b.gy+.1,s:sc})}
+    if(b.id==='fort'){if(on||gh){items.push(...fortItems(gh));LABELS.push({p:P(K,K),h:112,t:tag,acc:gh})}
+      else items.push({d:-99,s:`<polygon points="${pts([P(-K,-K),P(K,-K),P(K,K),P(-K,K)])}" fill="none" stroke="#8a6a3c" stroke-width="4" stroke-dasharray="14 12"/>`});continue}
+    if(b.id==='palms'){if(on||gh){items.push({d:b.gx+b.gy+5,s:`<g ${gh?'opacity=".4"':''}>${BLD.palms(b.gx,b.gy).s}</g>`})}LABELS.push({p:P(POND.x,POND.y),h:16,t:on?b.n:gh?tag:'الواحة',acc:gh});continue}
+    if(on||gh){const o=BLD[b.id](b.gx,b.gy);items.push({d:b.gx+b.gy,s:`<g ${gh?'opacity=".4"':''}>${o.s}</g>`});LABELS.push({p:P(b.gx,b.gy),h:o.h,t:tag,acc:gh});if(on)TARGETS.push([b.gx+b.r+.5,b.gy+.5])}
+    else{const a=b.r*.9;items.push({d:-99,s:poly([P(b.gx-a,b.gy-a),P(b.gx+a,b.gy-a),P(b.gx+a,b.gy+a),P(b.gx-a,b.gy+a)],'#e3c088','stroke="#8a6a3c" stroke-width="4" stroke-dasharray="12 10"')})}}
+  items.push({d:0,s:hearth()});LABELS.push({p:P(0,0),h:34,t:'الموقد'});LABELS.push({p:P(PIT.x,PIT.y),h:14,t:'حفرة الطين',minor:1});LABELS.push({p:P(-9.4,-12.7),h:44,t:'الحطب',minor:1});LABELS.push({p:P(MINE.x-.6,MINE.y+1.2),h:64,t:'المنجم'});LABELS.push({p:P(MINE.x-2.8,MINE.y+1.2),h:22,t:'الحديد',minor:1});LABELS.push({p:P(MINE.x+.9,MINE.y+2.6),h:22,t:'الفحم',minor:1});LABELS.push({p:P(-12.5,-10),h:70,t:'التمر',minor:1});
+  {const mn=meN();for(const q of NPCS){if(q.hide)continue;const m=npcMark(mn,q),hot=m==='new'||m==='ready';LABELS.push({p:P(q.x,q.y),h:q.tall||(q.pet?26:46),t:q.n,minor:!hot,acc:hot,fn:()=>{const k=npcMark(meN(),q);return k==='ready'?`${q.n} ✓`:k==='new'?`${q.n} !`:q.n}})}}
+  HOME={};FIRES=[];Object.entries(people).sort((a,b)=>(a[1].joined||0)-(b[1].joined||0)).slice(0,SLOTS.length).forEach(([id,raw],i)=>{const[x,y]=SLOTS[i],p=norm(raw),lv=effLv(id,raw),bd=building(id,raw);
+    HOME[id]=[x+1.15,y+1.15];items.push({d:x+y,s:vhouse(x,y,lv,CLOTH[p.look.c],hash(id))+(bd?scaffold(x,y,lv>=3?1:.9,lv>=3?44:30):'')});
+    if(lv>=2){const fx=x-.35,fy=y+1.45;items.push({d:fx+fy,s:firePit(fx,fy)});FIRES.push({p:P(fx,fy),id})}
+    const h=lv>=4?62:lv===3?42:36;
+    if(id===myId)LABELS.push({p:P(x,y),h,t:'بيتك',acc:true,fn:bd?()=>{const q=people[myId];return building(myId,q)?`بيتك · يُبنى ${hms(buildEnd(myId,q)-Date.now())}`:'بيتك'}:null});
+    else if(bd)LABELS.push({p:P(x,y),h,t:'يُبنى'})});
+  for(const d of DECOR)items.push({d:d.x+d.y,s:decorSvg(d)});
+  items.sort((a,b)=>a.d-b.d);
+  rasterize(`<svg xmlns="http://www.w3.org/2000/svg" width="${WW/ART}" height="${Math.ceil(WH/ART)}" viewBox="${X0} ${Y0} ${WW} ${WH}" shape-rendering="crispEdges"><defs><pattern id="stripe" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#0e8f86"/><rect width="6" height="12" fill="#f6ead2"/></pattern></defs>${GROUND}${items.map(i=>i.s).join('')}</svg>`);
+  const lb=$('#lbl');lb.textContent='';for(const l of LABELS){const e=document.createElement('span');e.className='lb'+(l.acc?' acc':'');e.textContent=l.fn?l.fn():l.t;lb.appendChild(e);l.el=e}
+  const me=document.createElement('span');me.className='lb acc';me.textContent='أنت';me.hidden=true;lb.appendChild(me);LABELS.me=me;syncWalkers()}
+let WORLD=null,lastSvg='',job=0;
+function rasterize(svg){if(svg===lastSvg)return;lastSvg=svg;const id=++job,img=new Image();
+  img.onload=()=>{if(id!==job)return;const c=document.createElement('canvas');c.width=WW/ART;c.height=Math.ceil(WH/ART);const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(img,0,0,c.width,c.height);
+    try{const d=x.getImageData(0,0,c.width,c.height),a=d.data;for(let i=3;i<a.length;i+=4)a[i]=a[i]<110?0:255;x.putImageData(d,0,0)}catch(e){}WORLD=c};
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
+/* pixel villagers: 4-frame walk cycle */
+const BODY=["..WWW..",".WWWWW.",".WSSSW.",".WSSSW.","..TUT..",".TTUTT.","STTUTTS",".TTTTT.",".TTTTT."];
+const LEGS=[["..L.L..","..L.L.."],[".L...L.","L.....L"],["..L.L..","..L.L.."],["..LL...","..L.L.."]];
+const SPR={};
+function sprite(lk,f){lk=lk||{s:2,c:0,h:0};const k=`${lk.s}|${lk.c}|${lk.h}|${f}`;if(SPR[k])return SPR[k];const rows=[...BODY,...LEGS[f]],c=document.createElement('canvas');c.width=9;c.height=14;const x=c.getContext('2d');
+  const hd=HEAD[lk.h]||HEAD[0],C={W:hd.c,S:SKIN[lk.s]||SKIN[2],T:CLOTH[lk.c]||CLOTH[0],U:lk.c?'#f4efe4':'#cfc4ae',L:'#3a2414'},bob=f===1?1:0;x.fillStyle='rgba(60,30,10,.35)';x.fillRect(2,12,5,1);
+  x.fillStyle='#2a170b';rows.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!=='.')for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]])x.fillRect(i+1+dx,j+bob+dy,1,1)}));
+  rows.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!=='.'){x.fillStyle=ch==='W'&&hd.p&&(i+j)%2===0?hd.p:C[ch];x.fillRect(i+1,j+bob,1,1)}}));return SPR[k]=c}
+const WK={};
+function syncWalkers(){for(const id of Object.keys(WK))if(!HOME[id])delete WK[id];
+  for(const id of Object.keys(HOME))if(!WK[id]){const h=HOME[id];WK[id]={x:h[0],y:h[1],path:[],wait:Math.random()*2500,step:0}}}
+const inside=(x,y)=>Math.max(Math.abs(x),Math.abs(y))<K;
+const GATES=[[0,-K],[K,0],[0,K],[-K,0]];
+function route(w,tx,ty){const path=[];if(builtSet(village).has('fort')&&inside(w.x,w.y)!==inside(tx,ty)){const o=inside(w.x,w.y)?[tx,ty]:[w.x,w.y];let g=GATES[0],bd=1e9;
+    for(const G of GATES){const d=Math.hypot(G[0]-o[0],G[1]-o[1]);if(d<bd){bd=d;g=G}}const n=[Math.sign(g[0])*1.4,Math.sign(g[1])*1.4],a=[g[0]-n[0],g[1]-n[1]],b=[g[0]+n[0],g[1]+n[1]];
+    inside(w.x,w.y)?path.push(a,b):path.push(b,a)}path.push([tx,ty]);w.path=path}
+function walkMe(at){const w=WK[myId];if(!w)return;route(w,at[0]+(Math.random()-.5)*.6,at[1]+(Math.random()-.5)*.6);w.wait=0;w.hold=5000}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function stepWalkers(dt){if(still)return;for(const[id,w]of Object.entries(WK)){if(w.wait>0){w.wait-=dt;continue}
+  if(!w.path.length){const tg=Math.random()<.3?HOME[id]:TARGETS[Math.floor(Math.random()*TARGETS.length)];if(!tg)continue;route(w,tg[0]+(Math.random()-.5)*1.2,tg[1]+(Math.random()-.5)*1.2)}
+  const[tx,ty]=w.path[0],dx=tx-w.x,dy=ty-w.y,d=Math.hypot(dx,dy),sp=.0011*dt*(w.fast||1);
+  if(d<=sp){w.x=tx;w.y=ty;w.path.shift();if(!w.path.length){w.wait=w.hold||1500+Math.random()*4500;w.hold=0;w.step=0;if(w.goal){const g=w.goal;w.goal=null;w.fast=0;w.wait=6000;FOLLOW=false;setTimeout(()=>launchWork(g),300)}}}else{w.x+=dx/d*sp;w.y+=dy/d*sp;w.step+=sp}}}
+/* camera */
+let FOLLOW=false,PEND=null,pendT=0;const mc=()=>$('#mapc');let Z=3,cam={x:-X0/ART,y:(40-Y0)/ART},ctx2=null,lastT=0;
+function sizeMap(){const m=$('#map'),c=mc(),w=Math.ceil(m.clientWidth/Z),h=Math.ceil(m.clientHeight/Z);if(c.width!==w||c.height!==h){c.width=w;c.height=h}ctx2=c.getContext('2d');ctx2.imageSmoothingEnabled=false}
+const clampCam=()=>{cam.x=Math.max(0,Math.min(WW/ART,cam.x));cam.y=Math.max(0,Math.min(WH/ART,cam.y))};
+const toArt=(p,ox,oy)=>[ox+Math.round((p[0]-X0)/ART),oy+Math.round((p[1]-Y0)/ART)];
+function frame(t){const dt=Math.min(100,t-(lastT||t));lastT=t;stepWalkers(dt);sizeMap();if(FOLLOW&&WK[myId]){const fw=WK[myId],fp=P(fw.x,fw.y);cam.x+=((fp[0]-X0)/ART-cam.x)*.08;cam.y+=((fp[1]-Y0)/ART-20-cam.y)*.08}const c=mc(),x=ctx2,ox=Math.round(c.width/2-cam.x),oy=Math.round(c.height/2-cam.y),s=$('#map').clientWidth/c.width;
+  x.fillStyle='#d9b06f';x.fillRect(0,0,c.width,c.height);if(WORLD)x.drawImage(WORLD,ox,oy);
+  const flame=(hx,hy,sz,ph)=>{const fl=Math.floor(t/120)+ph;for(let i=-sz;i<=sz;i++){const h=sz+1+((fl*7+i*13)%(sz+2))-Math.abs(i);if(h<1)continue;x.fillStyle='#e8742a';x.fillRect(hx+i,hy-h-1,1,h);x.fillStyle='#ffd25e';if(Math.abs(i)<sz)x.fillRect(hx+i,hy-Math.max(1,h-2)-1,1,Math.max(1,h-2))}};
+  for(const f of FIRES){const[fx,fy]=toArt(f.p,ox,oy);if(fx<-10||fy<-10||fx>c.width+10||fy>c.height+10)continue;flame(fx,fy,1,f.id.length);const q=people[f.id];
+    if(q?.cook){x.fillStyle='#2e2e2e';x.fillRect(fx-3,fy-6,7,4);x.fillRect(fx-2,fy-7,5,1);x.fillStyle='#bbbbbb';if(Math.floor(t/400)%2)x.fillRect(fx-1,fy-10,1,2);else x.fillRect(fx+1,fy-11,1,2)}}
+  const[hx,hy]=toArt(P(0,0),ox,oy),fl=Math.floor(t/120);
+  for(let i=-2;i<=2;i++){const h=3+((fl*7+i*13)%4)-Math.abs(i);if(h<1)continue;x.fillStyle='#e8742a';x.fillRect(hx+i,hy-h-1,1,h);x.fillStyle='#ffd25e';if(Math.abs(i)<2)x.fillRect(hx+i,hy-Math.max(1,h-2)-1,1,Math.max(1,h-2))}
+  if(builtSet(village).has('fort')){const[fx,fy0]=toArt(lift(P(K,K),46),ox,oy),fy=fy0-1;x.fillStyle='#3a2414';x.fillRect(fx,fy-22,2,22);x.fillStyle='#e9c46a';x.fillRect(fx,fy-24,2,2);
+    for(let i=0;i<14;i++){const off=Math.round(Math.sin(t/170-i*.55)*1.6*(i/13));x.fillStyle='#0e8f86';x.fillRect(fx+2+i,fy-21+off,1,9);x.fillStyle='#f6ead2';x.fillRect(fx+2+i,fy-18+off,1,2);x.fillStyle='#0a6d66';x.fillRect(fx+2+i,fy-13+off,1,1)}}
+  const ws=Object.entries(WK).map(([id,w])=>{const[sx,sy]=toArt(P(w.x,w.y),ox,oy);return{id,w,sx,sy}}).sort((a,b)=>a.sy-b.sy);
+  const all=[...ws,...NPCS.filter(q=>!q.hide).map(q=>{const[sx,sy]=toArt(P(q.x,q.y),ox,oy);return{q,sx,sy}})].sort((a,b)=>a.sy-b.sy);
+  for(const v of all){if(v.q){drawNpc(x,v.q,v.sx,v.sy,t);continue}const p=people[v.id];if(!p)continue;const f=v.w.path.length&&v.w.wait<=0?Math.floor(v.w.step*7)%4:0;x.drawImage(sprite(norm(p).look,f),v.sx-4,v.sy-13)}
+  for(const l of LABELS){if(!l.el)continue;l.el.style.display=l.minor&&Z<2?'none':'';const lx=(ox+(l.p[0]-X0)/ART)*s,ly=(oy+(l.p[1]-l.h-14-Y0)/ART)*s;l.el.style.transform=`translate(${lx.toFixed(0)}px,${ly.toFixed(0)}px) translate(-50%,-100%)`}
+  const me=LABELS.me,mv=ws.find(v=>v.id===myId);if(me){me.hidden=!mv;if(mv)me.style.transform=`translate(${(mv.sx*s).toFixed(0)}px,${((mv.sy-16)*s).toFixed(0)}px) translate(-50%,-100%)`}
+  requestAnimationFrame(frame)}
+/* toolbar, drawer, HUD */
+const TB=[['vote','التصويت',PI.vote],['play','العب',PI.date],['work','العمل',PI.pick],['quests','المهام',PI.scroll],['me','شخصيتي',PI.head],['shop','السوق',PI.coin],['people','الأهالي',PI.people]];
+$('#tbar').innerHTML=TB.map(([k,n,ic])=>k==='play'?`<button class="tb main" id="playBtn">${ic}<span>${n}</span><em id="playsB"></em></button>`:`<button class="tb" data-open="${k}">${ic}<span>${n}</span>${k==='vote'?'<i class="dot" id="voteDot" hidden></i>':k==='work'?'<em id="enB"></em>':k==='quests'?'<em id="qB"></em>':''}</button>`).join('');
+function markBar(){const d=$('#drawer');document.querySelectorAll('[data-open]').forEach(b=>b.classList.toggle('on',!d.hidden&&d.dataset.cur===b.dataset.open))}
+function openP(k,force){const d=$('#drawer');if(!force&&!d.hidden&&d.dataset.cur===k){d.hidden=true;markBar();return}d.dataset.cur=k;for(const s of d.querySelectorAll('[data-p]'))s.hidden=s.dataset.p!==k;d.hidden=false;d.scrollTop=0;$('#info').hidden=true;markBar()}
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openP(b.dataset.open));
+$('#dClose').onclick=()=>{$('#drawer').hidden=true;markBar()};
+$('#playBtn').onclick=()=>{const me=people[myId];if(me&&(td(me).p||0)>=3){toast('انتهت محاولاتك الثلاث اليوم. عُد بعد الثالثة عصراً!');return}$('#play').click()};
+function renderBar(){const raw=people[myId],t=td(raw);$('#voteDot').hidden=!raw||!!t.v;$('#playsB').textContent=raw?fmt(Math.max(0,3-(t.p||0))):'';$('#enB').textContent=raw?fmt(energy(norm(raw))):'';const qr=raw?qReady()+npcReady():0;$('#qB').textContent=qr?fmt(qr):''}
+function hud(){renderBar();const today=dayId(),{r}=sumDay(today),tr=village?.treasury||{},start=village?.start??(village?(village.last+1):today),n=meN();
+  $('#dayN').textContent=`اليوم ${fmt(today-start+1)}`;
+  $('#mhud').innerHTML=(n?`<span class="pill">${PI.bolt}${fmt(energy(n))}/${fmt(maxE(n))}</span><span class="pill">${PI.coin}${fmt(n.inv.coin)}</span>`:'')+`<span class="pill" title="خزينة القرية">${RK.map(k=>`${ICON[k]}${fmt((Number(tr[k])||0)+r[k])}`).join(' ')}</span>`}
+function tap(e){const m=$('#map'),r=m.getBoundingClientRect(),c=mc(),s=r.width/c.width,ox=Math.round(c.width/2-cam.x),oy=Math.round(c.height/2-cam.y);
+  const ax=(e.clientX-r.left)/s-ox,ay=(e.clientY-r.top)/s-oy,X=ax*ART+X0,Y=ay*ART+Y0,[gx,gy]=toGrid(X,Y),box=$('#info');let hit=null,best=-1e9;
+  const tryHit=(k,cx,cy,rw,h,d)=>{if(Math.abs(X-cx)<rw&&Y>cy-h&&Y<cy+rw*.6&&d>best){best=d;hit=k}};
+  for(const[id,w]of Object.entries(WK)){const p=P(w.x,w.y);tryHit('h:'+id,p[0],p[1],16,40,w.x+w.y+.5)}
+  for(const q of NPCS){if(q.hide)continue;const p=P(q.x,q.y);tryHit('n:'+q.id,p[0],p[1],q.pet2?30:18,48,q.x+q.y+.6)}
+  for(const[id,h]of Object.entries(HOME)){const p=P(h[0]-1.15,h[1]-1.15);tryHit('h:'+id,p[0],p[1],36,62,h[0]+h[1]-2.3)}
+  for(const b of B){if(b.id==='fort'||b.id==='palms')continue;const p=P(b.gx,b.gy);tryHit('b:'+b.id,p[0],p[1],b.r*TW*1.5,(BLD[b.id]?.(b.gx,b.gy).h||40)+12,b.gx+b.gy)}
+  {const p=P(0,0);tryHit('hearth',p[0],p[1],40,40,0)}
+  if(!hit&&Math.hypot(gx-PIT.x,gy-PIT.y)<2)hit='spot:pit';if(!hit&&Math.hypot(gx-MINE.x,gy-MINE.y)<6)hit='spot:mine';
+  if(!hit&&Math.hypot(gx-POND.x,gy-POND.y)<POND.r+3)hit='spot:oasis';
+  if(!hit&&Math.abs(Math.max(Math.abs(gx),Math.abs(gy))-K)<.9)hit='b:fort';
+  const a=$('#infoA');a.hidden=true;if(!hit){box.hidden=true;return}if(hit.startsWith('n:')){npcInfo(hit.slice(2));return}let t='',p='',act=null;
+  if(hit==='hearth'){t='الموقد';p='قلب القرية. هنا يجتمع الأهالي كل مساء.'}
+  else if(hit==='spot:mine'){t='المنجم';p='بعيد عن القرية بين الجبال. استخرج الحديد والفحم هنا.';act=['افتح العمل',()=>openP('work',1)]}
+  else if(hit==='spot:pit'){t='حفرة الطين';p='احفر الطين هنا لتبني بيتك.';act=['افتح العمل',()=>openP('work',1)]}
+  else if(hit==='spot:oasis'){const on=builtSet(village).has('palms');t=on?'بستان النخيل':'الواحة';p='احتطب من النخيل، واجنِ التمر، واملأ قربتك من الماء.';act=['افتح العمل',()=>openP('work',1)]}
+  else if(hit.startsWith('b:')){const b=BY[hit.slice(2)];const on=builtSet(village).has(b.id);t=b.n;p=on?b.d:`أرض فارغة لـ«${b.n}». صوّت له في تصويت اليوم ليُبنى هنا.`;if(on&&b.id==='majlis'){p+=' المقرود جالس في الداخل.';act=['ادخل المجلس',()=>{$('#info').hidden=true;openMajlis()}]}}
+  else{const id=hit.slice(2),q=people[id];if(!q)return;const n=norm(q),bd=building(id,q);t=id===myId?'أنت':`${q.name||'ضيف'}`;
+    p=`${mainTitle(n)} · يسكن ${HL[effLv(id,q)].n}${bd?` · يبني ${HL[n.build.to].n}، بقي ${hms(buildEnd(id,q)-Date.now())}`:''}`;
+    if(id===myId)act=['شخصيتي وبيتي',()=>openP('me',1)];else if(bd&&canHelp(id))act=['ساعد في البناء (−١٪ من الوقت)',()=>{helpBuild(id);$('#info').hidden=true}]}
+  $('#infoT').textContent=t;$('#infoP').textContent=p;if(act){a.textContent=act[0];a.onclick=act[1];a.hidden=false}box.hidden=false}
+function initMap(){const m=$('#map');Z=m.clientWidth<600?2:3;const ptr=new Map();let moved=0,pinch=0,acc=1;
+  const setZ=z=>{Z=Math.max(1,Math.min(6,z))};
+  m.addEventListener('pointerdown',e=>{FOLLOW=false;try{m.setPointerCapture(e.pointerId)}catch(_){}ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});if(ptr.size===1)moved=0;if(ptr.size===2){const[a,b]=[...ptr.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y);acc=1}});
+  m.addEventListener('pointermove',e=>{const p=ptr.get(e.pointerId);if(!p)return;const s=m.clientWidth/mc().width;
+    if(ptr.size===1){const dx=e.clientX-p.x,dy=e.clientY-p.y;moved+=Math.abs(dx)+Math.abs(dy);cam.x-=dx/s;cam.y-=dy/s;clampCam()}
+    p.x=e.clientX;p.y=e.clientY;if(ptr.size===2){const[a,b]=[...ptr.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch&&d){acc*=d/pinch;if(acc>1.3){setZ(Z+1);acc=1}else if(acc<.77){setZ(Z-1);acc=1}}pinch=d;moved+=20}});
+  const end=e=>{const had=ptr.delete(e.pointerId);if(ptr.size<2)pinch=0;if(had&&!ptr.size&&moved<8&&e.type==='pointerup')tap(e)};
+  m.addEventListener('pointerup',end);m.addEventListener('pointercancel',end);
+  let wl=0;m.addEventListener('wheel',e=>{e.preventDefault();const n=performance.now();if(n-wl<120)return;wl=n;setZ(Z+(e.deltaY<0?1:-1))},{passive:false});
+  $('#zin').onclick=()=>setZ(Z+1);$('#zout').onclick=()=>setZ(Z-1);$('#zhome').onclick=()=>{cam={x:-X0/ART,y:(40-Y0)/ART};Z=m.clientWidth<600?2:3};
+  requestAnimationFrame(frame)}
+
+/* ---------- daily quests and village orders ---------- */
+const QPOOL=[{id:'w3',t:'احتطب ٣ مرات',ev:'work:wood',n:3,rw:8,x:'w'},{id:'t3',t:'اجنِ التمر ٣ مرات',ev:'work:dates',n:3,rw:8,x:'t'},{id:'c3',t:'احفر الطين ٣ مرات',ev:'work:clay',n:3,rw:8,x:'c'},{id:'m3',t:'املأ القربة ٣ مرات',ev:'work:water',n:3,rw:8,x:'m'},
+{id:'any5',t:'أنجز ٥ أعمال',ev:'work',n:5,rw:12},{id:'perf',t:'احصل على ٨٥٪ أو أكثر في أي عمل',ev:'perf',n:1,rw:10},{id:'play',t:'العب قطف التمر مرة',ev:'play',n:1,rw:6},{id:'play2',t:'العب قطف التمر مرتين',ev:'play',n:2,rw:10},
+{id:'vote',t:'صوّت في تصويت القرية',ev:'vote',n:1,rw:5},{id:'don',t:'تبرّع للقرية مرة',ev:'donate',n:1,rw:8},{id:'ord',t:'سلّم طلباً للقرية من السوق',ev:'order',n:1,rw:10},{id:'sell10',t:'بِع ١٠ أشياء في السوق',ev:'sell',n:10,rw:8},
+{id:'mine3',t:'اعمل في المنجم ٣ مرات',ev:'mine',n:3,rw:12,x:'i'},{id:'gw',t:'اجمع ١٢ خشباً',ev:'gain:w',n:12,rw:10,x:'w'},{id:'gc',t:'اجمع ١٢ طيناً',ev:'gain:c',n:12,rw:10,x:'c'}];
+function questsFor(d=dayId()){const r=mulberry(hash(String(myId)+':'+d)),pool=QPOOL.filter(q=>!(q.id==='vote'&&village?.proj)),o=[];while(o.length<5&&pool.length)o.push(pool.splice(Math.floor(r()*pool.length),1)[0]);return o}
+function bumpQ(n,ev,amt=1){npcBump(n,ev,amt);const d=dayId();if(!n.days[d])n.days[d]={r:{t:0,m:0,c:0},p:0,v:null};const t=n.days[d];t.q={...(t.q||{})};for(const q of questsFor(d))if(q.ev===ev)t.q[q.id]=Math.min(q.n,num(t.q[q.id])+amt)}
+function qReady(){const raw=people[myId],t=raw?.days?.[dayId()]||{};return questsFor().filter(q=>num(t.q?.[q.id])>=q.n&&!t.qc?.[q.id]).length}
+function claimQ(id){const n=meN(),d=dayId(),qs=questsFor(d),q=qs.find(x=>x.id===id);if(!n||!q)return;const t=cl(n.days[d]||{});if(num(t.q?.[id])<q.n||t.qc?.[id])return;
+  t.qc={...(t.qc||{}),[id]:1};n.days[d]=t;n.inv.coin+=q.rw;if(q.x)n.jobs[q.x]+=6;else n.st.he+=2;const all=qs.every(x=>t.qc[x.id]);if(all)n.inv.coin+=20;saveMe(n);
+  toast(all?`أنجزت كل مهام اليوم! +${fmt(q.rw+20)} درهم`:`أنجزت المهمة · +${fmt(q.rw)} درهم`)}
+const ORD_PRICE={t:2,m:2,c:3};
+function orders(d=dayId()){const r=mulberry(d*131+7),ks=['t','m','c'].sort(()=>r()-.5),o=[];for(let i=0;i<3;i++){const k=ks[i],q=[5,8,10,12,15][Math.floor(r()*5)];o.push({k,q,pay:Math.round(q*ORD_PRICE[k]*(1.2+r()*.6))})}return o}
+function fillOrder(i){const n=meN();if(!n)return;const d=dayId(),o=orders(d)[i];if(!o)return;const t=n.days[d]?cl(n.days[d]):{r:{t:0,m:0,c:0},p:0,v:null};t.o=t.o||{};
+  if(t.o[i]){toast('سلّمت هذا الطلب اليوم');return}if(n.inv[o.k]<o.q){toast(`تحتاج ${fmt(o.q)} ${RES[o.k]}. اجمعها من «العمل».`);return}
+  n.inv[o.k]-=o.q;n.inv.coin+=o.pay;t.r=t.r||{t:0,m:0,c:0};t.r[o.k]=num(t.r[o.k])+o.q;t.o[i]=1;n.days[d]=t;n.st.he+=2;bumpQ(n,'order');saveMe(n);
+  toast(`سلّمت ${fmt(o.q)} ${RES[o.k]} لخزينة القرية · +${fmt(o.pay)} درهم`)}
+function renderQuests(){const n=meN(),el=$('#questP');if(!n){el.innerHTML='<p>ادخل القرية لترى مهامك.</p>';return}const d=dayId(),t=n.days[d]||{};
+  el.innerHTML=questsFor(d).map(q=>{const p=num(t.q?.[q.id]),done=p>=q.n,got=t.qc?.[q.id];return`<div class="quest ${got?'claimed':''}"><div><b>${q.t}</b><div class="sb"><i style="width:${Math.min(100,p/q.n*100)}%"></i></div><small>${fmt(p)} / ${fmt(q.n)} · الجائزة ${fmt(q.rw)} درهم${q.x?` وخبرة في ${TRADES[q.x].n}`:''}</small></div>${got?'<span class="qd">تمّت</span>':`<button class="btn sm" data-claim="${q.id}" ${done?'':'disabled'}>استلم</button>`}</div>`}).join('')+
+  '<p class="hint">خمس مهام جديدة كل يوم عند الثالثة عصراً. أنجزها كلها لتحصل على ٢٠ درهماً إضافية.</p>'+npcList(n)}
+
+/* ---------- NPCs: villagers with their own quest chains, separate from the daily quests ---------- */
+function petSpr(rows,pal){const w=Math.max(...rows.map(r=>r.length)),h=rows.length,c=document.createElement('canvas');c.width=w+2;c.height=h+2;const x=c.getContext('2d');
+  x.fillStyle='#2a170b';rows.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!=='.')for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]])x.fillRect(i+1+dx,j+1+dy,1,1)}));
+  rows.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!=='.'){x.fillStyle=pal[ch];x.fillRect(i+1,j+1,1,1)}}));return c}
+const PETS={goat:petSpr([".h.h........",".hh.........","WWWW........","WKWWWWWWWWW.","PWWWWWWWWWWW",".BWWWWWWWWWW",".B.WWWWWWWW.","...L.L..L.L.","...L.L..L.L."],{h:'#9a8a72',W:'#f4efe4',K:'#2a170b',P:'#e8a0a0',B:'#d8c3a0',L:'#8a7a62'}),
+  hound:petSpr([".K.........","KKK........","KRKK.....K.","KKKKKKKKKKK","..KKKKKKKK.","..KKKKKKKK.","..K.K.K..K.","..K.K.K..K."],{K:'#3a3430',R:'#ff3b1f'}),
+  horse:petSpr(["..m............",".HHm...........","HKHHm..........","HWHHHm.........","N.HHHHm........","...HgBBBBBBBHt.","...HgBBBBBBBHtt","....gBBBBBBBH.t","....HHHHHHHHH..","....L.L...L.L..","....L.L...L.L..","....F.F...F.F.."],{m:'#1e120a',H:'#7a4622',K:'#2a170b',W:'#efe3cf',N:'#5e3418',t:'#1e120a',L:'#6a3c1c',F:'#2a170b',B:'#16161a',g:'#d4a83a'}),
+  cat:petSpr(["K.K.......","KKK......T","KEKK.....T","KKKK....T.",".KSKSKSKT.",".KKKKKKK..",".K.K.K.K.."],{K:'#e08a3a',S:'#b8621c',E:'#2a170b',T:'#c46a20'}),
+  detdog:petSpr(["....hhh........","...hbhbh.......","..bbbbbbb......","...DEDDD.......","..NDDDDD....D..","OO..DDDDDDDDD..","OGO.DDDDDDDDD..","OOSSD.D...D.D..","....D.D...D.D.."],{h:'#a07a4a',b:'#6b4f2a',D:'#c9965a',E:'#2a170b',N:'#2a170b',O:'#c9a043',G:'#bfe3f0',S:'#6b3f1f'}),
+  ahmed:petSpr(["...RRRRR...","..RRRRRRR..","..SSSSSSS..","..GgGSGgG..","..SSSSSSS..","...SSSSS...",".TTTTTTTTT.","STTTOOTTTTS","STTTOOTTTTS","STTTTTTTTTS",".TTTTTTTTT.","..BBBBBBB..","..BB...BB..","..LL...LL.."],{R:'#2a1a10',S:'#c58b5c',G:'#1a1a1a',g:'#bfe3f0',T:'#f4efe4',O:'#e8742a',B:'#3a5a8a',L:'#2a170b'}),
+  mohammed:petSpr(["..RRR..",".RRRRR.",".SSSSS.",".SKSKS.",".RSSSR.",".RRRRR.","..RRR..","..TTT..",".STTTS.",".STTTS.","..TTT..","..B.B..","..B.B..","..L.L.."],{R:'#2a1a10',S:'#c58b5c',K:'#2a170b',T:'#1f6f78',B:'#3a3430',L:'#2a170b'}),
+  parrot:petSpr(["..RRR...",".GGGGG..","GWKGGYY.","GGGGGY..","GGGGGG..",".GLLGGD.",".GLLGGD.","..GGGD..","..o.o..."],{R:'#d8302a',G:'#4caa3a',W:'#f4efe4',K:'#1a1a1a',Y:'#e8d9b0',L:'#6cc04e',D:'#2a6a22',o:'#8a7a62'}),
+  karawan:petSpr([".Y.Y.....","..YY.....",".YYY.....","bYKYG....",".YOYGG...","..GGGGG..","..GWWGGG.","..GGGGGGG","...L.L..."],{Y:'#f2dc5a',K:'#1a1a1a',O:'#f07a2a',b:'#d8b8a8',G:'#8a8a90',W:'#f4f2ec',L:'#d8a8a0'})};
+/* every villager character ever made; the ones in NPC_OFF are saved here but kept off the map for now */
+const NPCS_ALL=[
+{id:'hail',n:'امبراطور الهيل',x:1.8,y:-5.6,look:{s:2,c:5,h:1},hi:'أنا امبراطور الهيل! ما تنشرب قهوة في ارماديلو إلا بهيلي.',bye:'من اليوم أنت وزير الهيل عندي. تعال اشرب قهوة متى ما بغيت.',
+ q:[{t:'هات لي ٦ تمر، القهوة بلا تمر ناقصة',give:{t:6},rw:{coin:12,st:['he',2]}},{t:'املأ القربة ٣ مرات، الدلّة عطشانة',ev:'work:water',n:3,rw:{coin:15,xp:['m',10]}},{t:'بِع ١٠ أشياء في السوق وخلّ الكل يسمع باسم الامبراطور',ev:'sell',n:10,rw:{coin:25,en:8}}]},
+{id:'heaven',n:'فيلسوف الهيفن',x:-2.4,y:-1.4,look:{s:1,c:0,h:3},hi:'كل حبة رمل لها حكاية… بس أغلبها حكايات مملة.',bye:'وصلت للهيفن يا صاحبي. أو على الأقل لسطح البيت.',
+ q:[{t:'العب قطف التمر مرة وتأمّل كيف يطيح التمر',ev:'play',n:1,rw:{coin:10,st:['w',3]}},{t:'احصل على ٨٥٪ أو أكثر في أي عمل. الكمال طريق الهيفن',ev:'perf',n:1,rw:{coin:15,st:['w',3]}},{t:'تبرّع للقرية مرتين. العطاء يرفعك للسماء',ev:'donate',n:2,rw:{coin:20,st:['he',5]}}]},
+{id:'ustaz',n:'الاستاذ',x:-1.8,y:5.8,look:{s:3,c:2,h:2},hi:'اجلس يا طالب. درس اليوم: الشغل الشريف.',bye:'نجحت بامتياز! لا تنسَ تزورني عند المجلس.',
+ q:[{t:'أنجز ٤ أعمال، أي شغل، المهم لا تقعد',ev:'work',n:4,rw:{coin:12,st:['h',3]}},{t:'جيب لي ١٠ طين، أبي أسوّي سبّورة',give:{c:10},rw:{coin:18}},{t:'الامتحان النهائي: سلّم طلباً للقرية من السوق',ev:'order',n:1,rw:{coin:25,st:['h',5]}}]},
+{id:'am',n:'احمد و محمد',x:-7.2,y:-13.4,pet:'ahmed',pet2:'mohammed',tall:46,hi:'محمد (يحك لحيته الشايبة): أنا الكبير هنا، وكلمتي تمشي. احمد (يعدّل نظارته): كبير بالعمر بس! تعال ساعدنا قبل لا يبدأ يحكي عن أيام زمان.',bye:'احمد ومحمد: البيت صار جاهز! محمد أخذ أكبر غرفة… لأنه الكبير طبعاً.',
+ q:[{t:'احفر الطين مرتين. احمد يبني ومحمد يعطي أوامر',ev:'work:clay',n:2,rw:{coin:12,xp:['c',10]}},{t:'احتطب مرتين. احمد يقول خشب، ومحمد يقول بعد خشب',ev:'work:wood',n:2,rw:{coin:12,xp:['w',10]}},{t:'هات لهم ٨ خشب و٨ طين يبنون بيت… لشخصين',give:{w:8,c:8},rw:{coin:30}}]},
+{id:'hound',n:'hound of hell',x:26.2,y:-20.6,look:{s:1,c:6,h:2},hi:'(يطالعك بنظرة حادة من كرسيه الأحمر) شتبي؟ طريق المنجم تحت حراستي.',bye:'hound of hell يبتسم أخيراً… نص ابتسامة. صرت من جماعته.',
+ q:[{t:'اشتغل في المنجم مرتين، وهو يراقبك',ev:'mine',n:2,rw:{coin:15,xp:['i',10]}},{t:'هات له ٤ فحم، يقول الجو بارد',give:{o:4},rw:{coin:15,st:['b',3]}},{t:'٤ مرات في المنجم وتصير من جماعته',ev:'mine',n:4,rw:{coin:25,inv:{i:4}}}]},
+{id:'rico',n:'rico',x:-9.4,y:-8.9,pet:'cat',hi:'ريكو (يخبي شي ورا ظهره): مياو… أنا؟ ما سويت شي! بس… عندي مقلب للحاكم، تبي تساعدني؟',bye:'ريكو: المقلب نجح والحاكم يدوّر علينا! أنا ما أعرفك… مياو.',
+ q:[{t:'اجنِ التمر ٣ مرات، بنخبيه عن الحاكم',ev:'work:dates',n:3,rw:{coin:12,xp:['t',10]}},{t:'اجمع ١٥ تمرة، نحتاجها للمقلب الكبير',ev:'gain:t',n:15,rw:{coin:15}},{t:'العب قطف التمر مرتين وشتّت انتباه العقارب',ev:'play',n:2,rw:{coin:20,luck:10}}]},
+{id:'lars',n:'Lars',x:10.6,y:0.9,pet:'karawan',hi:'(كروان أليف بوجه أصفر وخدود برتقالية يرفع قنزعته) صفّووور! أنا طير البيت المدلّل… لا تسألني، اسأل علي.',bye:'لارس يصفّر ويرفع قنزعته من الفرح: صرت من أهل البيت!',
+ q:[{t:'بِع ٥ أشياء في السوق',ev:'sell',n:5,rw:{coin:10}},{t:'اجمع ١٢ خشباً من العمل',ev:'gain:w',n:12,rw:{coin:15,xp:['w',10]}},{t:'احصل على ٨٥٪ أو أكثر في العمل مرتين',ev:'perf',n:2,rw:{coin:25,luck:10}}]},
+{id:'maqrood',n:'المقرود',x:-4.0,y:7.1,pet:'horse',tall:38,hi:'المقرود، حاكم ارماديلو (يعدّل بشته): القرية تحتاج ناس شغّيلة… وأنا أراقب كل شي.',bye:'بأمر الحاكم المقرود: أنت من وجهاء ارماديلو.',
+ q:[{t:'ادفع ٥ دراهم رسوم البلدية… وبترجع لك مضاعفة',give:{coin:5},rw:{coin:12}},{t:'سلّم طلباً للقرية من السوق، الحاكم يراقب الاقتصاد',ev:'order',n:1,rw:{coin:15,st:['he',3]}},{t:'جهّز ضيافة المجلس: ٥ تمر و٥ ماء',give:{t:5,m:5},rw:{coin:25,luck:10}}]},
+{id:'goat',n:'THE GOAT',x:1.0,y:10.0,look:{s:0,c:0,h:2},hi:'أنا الـGOAT، وهذا قطوي. أعظم ثنائي في تاريخ ارماديلو.',bye:'الـGOAT يعترف فيك: أنت ثاني أعظم واحد في القرية.',
+ q:[{t:'أعطه ٣ تمر لقطوه',give:{t:3},rw:{coin:8,st:['he',2]}},{t:'أنجز ٦ أعمال، الـGOAT ما يحترم الكسالى',ev:'work',n:6,rw:{coin:18}},{t:'هات له ١٠ تمر و١٠ ماء',give:{t:10,m:10},rw:{coin:35,st:['he',5]}}]},
+{id:'mamlouh',n:'مملوح',x:1.4,y:9.8,pet:'detdog',hi:'المحقق مملوح (يشمّ الأرض وبيده العدسة): هوو هوو! في قضية غامضة بالقرية، وأحتاج مساعد.',bye:'القضية انحلّت! المحقق مملوح يعيّنك مساعده الرسمي.',
+ q:[{t:'اجمع ١٠ طين من العمل، فيه آثار أقدام لازم نقارنها',ev:'gain:c',n:10,rw:{coin:15}},{t:'تبرّع للقرية مرة، ونشوف من يلعب بالخزينة',ev:'donate',n:1,rw:{coin:10,st:['he',3]}},{t:'أنجز ٥ أعمال وراقب كل زاوية بالقرية',ev:'work',n:5,rw:{coin:20,en:8}}]}];
+const NPC_OFF=new Set(['goat','ustaz','am','hound','hail','heaven']);
+const NPCS=NPCS_ALL.filter(q=>!NPC_OFF.has(q.id));
+const NPC_BY=Object.fromEntries(NPCS.map(q=>[q.id,q]));
+function drawNpc(x,q,sx,sy,t){const b=Math.floor((t+hash(q.id)%997)/650)%2;if(q.pet){const c=PETS[q.pet];if(q.pet2){const d=PETS[q.pet2];x.drawImage(c,sx-c.width,sy-c.height+1-b);x.drawImage(d,sx+1,sy-d.height+1-(1-b));return}x.drawImage(c,sx-Math.floor(c.width/2),sy-c.height+1-b);return}
+  x.drawImage(sprite(q.look,0),sx-4-(q.look2?4:0),sy-13-b);if(q.look2)x.drawImage(sprite(q.look2,0),sx+1,sy-13-(1-b))}
+const npcSt=(n,id)=>{const s=n?.npc?.[id];return{i:num(s?.i),a:!!s?.a,c:num(s?.c)}};
+function npcProg(n,q,s){const qq=q.q[s.i];if(!qq)return{done:true};if(qq.give){const have=Object.entries(qq.give).map(([k,v])=>[k,v,Math.min(v,num(n.inv[k]))]);return{qq,have,ok:have.every(h=>h[2]>=h[1])}}return{qq,c:Math.min(qq.n,s.c),ok:s.c>=qq.n}}
+function npcBump(n,ev,amt){if(!n?.npc)return;for(const q of NPCS){const s=n.npc[q.id];if(!s?.a)continue;const qq=q.q[num(s.i)];if(qq?.ev===ev)n.npc[q.id]={...s,c:Math.min(qq.n,num(s.c)+amt)}}}
+function npcMark(n,q){if(!n)return'';const s=npcSt(n,q.id);if(s.i>=q.q.length)return'';if(!s.a)return'new';return npcProg(n,q,s).ok?'ready':'busy'}
+function npcReady(){const n=meN();return n?NPCS.filter(q=>npcMark(n,q)==='ready').length:0}
+const giveTxt=g=>Object.entries(g).map(([k,v])=>`${fmt(v)} ${k==='coin'?'درهم':RES[k]}`).join(' و');
+const rwTxt=r=>[r.coin?`${fmt(r.coin)} درهم`:'',r.xp?`خبرة في ${TRADES[r.xp[0]].n}`:'',r.st?`+${STATS.find(s=>s.k===r.st[0]).n}`:'',r.en?`${fmt(r.en)} طاقة`:'',r.luck?'+الحظ':'',r.inv?giveTxt(r.inv):''].filter(Boolean).join(' · ');
+const progTxt=pr=>pr.have?pr.have.map(([k,v,h])=>`${k==='coin'?'درهم':RES[k]} ${fmt(h)}/${fmt(v)}`).join(' · '):`${fmt(pr.c)} / ${fmt(pr.qq.n)}`;
+function npcAct(id){const q=NPC_BY[id],n=meN();if(!q)return;if(!n){openJoin();return}const s=npcSt(n,id);if(s.i>=q.q.length)return;
+  if(!s.a){n.npc={...n.npc,[id]:{i:s.i,a:1,c:0}};saveMe(n);toast(`قبلت مهمة ${q.n}`);npcInfo(id);return}
+  const pr=npcProg(n,q,s);if(!pr.ok){toast('لم تكمل المهمة بعد');return}
+  if(pr.qq.give)for(const[k,v]of Object.entries(pr.qq.give))n.inv[k]-=v;
+  const r=pr.qq.rw||{};if(r.coin)n.inv.coin+=r.coin;if(r.xp)n.jobs[r.xp[0]]+=r.xp[1];if(r.st)n.st[r.st[0]]+=r.st[1];if(r.luck)n.st.l+=r.luck;
+  if(r.inv)for(const[k,v]of Object.entries(r.inv))n.inv[k]=num(n.inv[k])+v;if(r.en){setEnergy(n,energy(n)+r.en)}
+  n.npc={...n.npc,[id]:{i:s.i+1,a:0,c:0}};saveMe(n);toast(`${q.n}: شكراً! · ${rwTxt(r)}`);npcInfo(id,'شكراً! ')}
+/* story-style conversation: pixel portrait, name plate, framed box with typed text */
+let TT=0,TDONE=null;
+function npcInfo(id,pre=''){const q=NPC_BY[id],n=meN();if(!q)return;let text=q.hi,sub='',btn=null;
+  if(!n){sub='ادخل القرية لتأخذ مهامه';btn=['ادخل القرية',()=>{closeTalk();openJoin()}]}
+  else{const s=npcSt(n,id);if(s.i>=q.q.length)text=pre+q.bye;else{const pr=npcProg(n,q,s),qq=pr.qq,head=`المهمة ${fmt(s.i+1)} من ${fmt(q.q.length)}`;
+    if(!s.a){text=pre+(s.i?'':q.hi+' ')+qq.t+'.';sub=`${head} · الجائزة: ${rwTxt(qq.rw||{})}`;btn=['اقبل المهمة',()=>npcAct(id)]}
+    else if(pr.ok){text=pre+'جبتها؟ عاشت ايدك! '+qq.t+'.';sub=`${head} · ${progTxt(pr)}`;btn=[qq.give?`سلّم ${giveTxt(qq.give)}`:'استلم الجائزة',()=>npcAct(id)]}
+    else{text=pre+'لا تنسَ اللي اتفقنا عليه: '+qq.t+'.';sub=`${head} · التقدّم ${progTxt(pr)}`}}}
+  showTalk(q,text,sub,btn)}
+function showTalk(q,text,sub,btn){$('#info').hidden=true;$('#drawer').hidden=true;markBar();const t=$('#talk'),el=$('#tkText'),a=$('#tkA'),sb=$('#tkSub'),mo=$('#tkMore');
+  const ks=q.pet2?[q.pet,q.pet2]:[q.id],key=ks.join('+');if(t.dataset.k!==key||t.hidden){t.dataset.k=key;$('#tkPort').innerHTML=ks.map(k=>`<img src="img/${k}.png?v=3" alt="">`).join('')}
+  $('#tkName').textContent=q.n;a.hidden=true;a.onclick=null;sb.hidden=true;sb.textContent=sub;mo.hidden=false;t.hidden=false;clearInterval(TT);
+  TDONE=()=>{clearInterval(TT);TDONE=null;el.textContent=text;sb.hidden=!sub;mo.hidden=true;if(btn){a.textContent=btn[0];a.onclick=btn[1];a.hidden=false;a.focus()}else $('#tkX').focus()};
+  if(still){TDONE();return}let i=0;el.textContent='';TT=setInterval(()=>{i+=2;el.textContent=text.slice(0,i);if(i>=text.length)TDONE?.()},30)}
+function closeTalk(){clearInterval(TT);TDONE=null;$('#talk').hidden=true}
+$('#tkBox').addEventListener('click',e=>{if(!e.target.closest('button'))TDONE?.()});
+$('#tkX').onclick=closeTalk;
+$('#talk').addEventListener('click',e=>{if(e.target.id==='talk')closeTalk()});
+addEventListener('keydown',e=>{if($('#talk').hidden)return;if(e.key==='Escape')closeTalk();else if((e.key==='Enter'||e.key===' ')&&TDONE&&document.activeElement?.tagName!=='BUTTON'){e.preventDefault();TDONE()}});
+function npcGo(id){const q=NPC_BY[id];if(!q)return;$('#drawer').hidden=true;markBar();FOLLOW=false;const p=P(q.x,q.y);cam.x=(p[0]-X0)/ART;cam.y=(p[1]-Y0)/ART-10;clampCam();if(Z<3)Z=3;npcInfo(id)}
+function npcList(n){return`<h3 style="margin:18px 0 4px">مهام أهل القرية</h3><p class="hint" style="margin:0 0 4px">شخصيات تسكن القرية، ولكل واحد منهم مهامه الخاصة غير مهام اليوم ولا تنتهي بنهاية اليوم. اضغط عليه في الخريطة أو على «اذهب إليه».</p>`+
+  NPCS.map(q=>{const s=npcSt(n,q.id),fin=s.i>=q.q.length,m=npcMark(n,q),pr=fin?null:npcProg(n,q,s);
+    return`<div class="quest ${fin?'claimed':''}"><div><b>${esc(q.n)}${m==='ready'?' <span class="tag">جاهزة للتسليم</span>':m==='new'?' <span class="tag">مهمة جديدة</span>':''}</b><small>${fin?'أنهيت كل مهامه':`${fmt(s.i+1)}/${fmt(q.q.length)} · ${esc(pr.qq.t)}${s.a?` · ${progTxt(pr)}`:''}`}</small></div><button class="btn sm ${m==='ready'?'':'ghost'}" data-npcgo="${q.id}">اذهب إليه</button></div>`}).join('')}
+
+/* ---------- player actions ---------- */
+/* finishing a work mini-game: yield scales with how well you played */
+function workDone(id,perf){const w=WORKS.find(x=>x.id===id),n=meN();if(!n)return null;perf=Math.max(0,Math.min(1,perf));
+  const tk=w.tr||w.k,before=jl(n.jobs[tk]).L,set=builtSet(village);let base=3+Math.floor(before/10)+Math.floor(lvl(n.st.h)/3);
+  let q=Math.round(base*2*perf);if(q>0&&(w.k==='w'||w.k==='t')&&set.has('palms'))q++;if(q>0&&w.k==='m'&&set.has('well'))q++;
+  const lucky=q>0&&Math.random()<lvl(n.st.l)*.04;if(lucky)q*=2;
+  n.inv[w.k]+=q;n.st[w.st]+=2;n.jobs[tk]+=4+Math.round(10*perf);bumpQ(n,'work:'+id);if(tk==='i')bumpQ(n,'mine');bumpQ(n,'work');if(perf>=.85)bumpQ(n,'perf');if(q>0)bumpQ(n,'gain:'+w.k,q);saveMe(n);
+  const after=jl(n.jobs[tk]).L,newT=jtitle(tk,after)!==jtitle(tk,before);
+  return{q,lucky,k:w.k,up:after>before?after:0,title:newT?jtitle(tk,after):''}}
+function canHelp(id){const me=people[myId],q=people[id];if(!me||!q||id===myId||!building(id,q))return false;return me.help?.[id]?.bs!==q.build.s}
+function helpBuild(id){if(!canHelp(id))return;const q=people[id],n=meN(),ms=Math.floor((buildEnd(id,q)-Date.now())*.01);
+  n.help={...n.help,[id]:{bs:q.build.s,ms}};n.st.he+=2;saveMe(n);toast(`ساعدت ${q.name||'جارك'}! وفّرت عليه ${hms(ms)}. قلبك يكبر.`)}
+function checkBuild(){const raw=people[myId];if(!raw?.build||building(myId,raw))return;const n=norm(cl(raw));n.lv=Math.min(4,n.build.to);n.build=null;saveMe(n);toast(`اكتمل البناء! صار بيتك ${HL[n.lv].n}`)}
+function trade(k,dir){const n=meN(),it=SHOP.find(s=>s.k===k),q=QTY;if(!n||!it)return;
+  if(dir==='sell'){if(n.inv[k]<q){toast(`ليس لديك ${fmt(q)} ${RES[k]}`);return}n.inv[k]-=q;n.inv.coin+=it.sell*q;bumpQ(n,'sell',q);toast(`بعت ${fmt(q)} ${RES[k]} بـ${fmt(it.sell*q)} درهم`)}
+  else{const c=it.buy*q;if(n.inv.coin<c){toast('دراهمك لا تكفي');return}n.inv.coin-=c;n.inv[k]+=q;toast(`اشتريت ${fmt(q)} ${RES[k]} بـ${fmt(c)} درهم`)}saveMe(n)}
+function buySp(id){const sp=SPECIAL.find(s=>s.id===id),n=meN();if(!n||!sp)return;if(n.inv.coin<sp.price){toast('دراهمك لا تكفي');return}
+  if(id==='coffee'){const e=energy(n);if(e>=maxE(n)){toast('طاقتك ممتلئة');return}n.en={e:Math.min(maxE(n),e+8),t:Date.now(),d:dayId()}}else n.st.l+=10;
+  n.inv.coin-=sp.price;saveMe(n);toast(`اشتريت ${sp.n}`)}
+function donate(k){const n=meN(),q=5;if(!n)return;if(n.inv[k]<q){toast(`تحتاج ${fmt(q)} ${RES[k]} للتبرّع. اجمعها من «العمل».`);return}const d=dayId();
+  n.inv[k]-=q;const t=n.days[d]?cl(n.days[d]):{r:{t:0,m:0,c:0},p:0,v:null};t.r=t.r||{t:0,m:0,c:0};t.r[k]=num(t.r[k])+q;n.days[d]=t;n.st.he+=3;bumpQ(n,'donate');saveMe(n);toast(`تبرّعت بـ${fmt(q)} ${RES[k]} للقرية. قلبك يكبر!`)}
+function cook(){const n=meN();if(!n)return;if(!hasFire(n)){toast('تحصل على نار الطبخ بعد أول ترقية لبيتك.');return}if(n.cook){toast('على النار طبخة الآن.');return}
+  for(const k in COOK_COST)if(n.inv[k]<COOK_COST[k]){toast(`تحتاج ${fmt(COOK_COST.t)} تمر و${fmt(COOK_COST.w)} خشب للطبخ.`);return}
+  for(const k in COOK_COST)n.inv[k]-=COOK_COST[k];const now=Date.now();n.cook={s:now,e:now+COOK_MS};saveMe(n);toast('وضعت القدر على النار. يجهز الطعام بعد ١٠ ساعات.')}
+function eat(){const n=meN();if(!n?.cook||Date.now()<num(n.cook.e))return;const e=energy(n);setEnergy(n,e+COOK_E);n.cook=null;saveMe(n);toast(`أكلت وجبة ساخنة · +${fmt(COOK_E)} طاقة`)}
+function cookCard(n){if(!hasFire(n))return`<div class="cook locked"><span class="sic sm">${PI.pot}</span><div><b>نار الطبخ</b><small>تُفتح بعد أول ترقية لبيتك. اطبخ وجبة كل ١٠ ساعات تعطيك ${fmt(COOK_E)} طاقة.</small></div></div>`;
+  if(n.cook){const left=num(n.cook.e)-Date.now(),done=Math.min(1,1-left/COOK_MS);return left<=0?`<div class="cook"><span class="sic sm">${PI.pot}</span><div><b>الطعام جاهز!</b><small>كُل لتحصل على ${fmt(COOK_E)} طاقة.</small></div><button class="btn sm" data-eat>كُل +${fmt(COOK_E)}${PI.bolt}</button></div>`:
+    `<div class="cook"><span class="sic sm">${PI.pot}</span><div><b>القدر على النار</b><div class="sb"><i style="width:${done*100}%"></i></div><small class="cookLeft">يجهز بعد ${hms(left)}</small></div></div>`}
+  return`<div class="cook"><span class="sic sm">${PI.pot}</span><div><b>نار الطبخ</b><small>${fmt(COOK_COST.t)} تمر و${fmt(COOK_COST.w)} خشب · يجهز بعد ١٠ ساعات · +${fmt(COOK_E)} طاقة</small></div><button class="btn sm" data-cook>اطبخ</button></div>`}
+function upgrade(){const n=meN();if(!n||n.lv>=4||n.build)return;const nx=HL[n.lv+1],c=nx.cost;for(const k in c)if(n.inv[k]<c[k]){toast('تنقصك مواد للبناء. اجمعها من «العمل»، والدراهم من بيع حصادك.');return}
+  for(const k in c)n.inv[k]-=c[k];const now=Date.now();n.build={to:n.lv+1,s:now,e:now+nx.ms};n.st.b+=5;n.st.h+=5;saveMe(n);toast(`بدأ بناء ${nx.n}. يكتمل بعد ${durTxt(nx.ms)}، ويستطيع جيرانك مساعدتك.`)}
+$('#drawer').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  const needs=d.work||d.help||d.sell||d.ord||d.claim||d.don||('up' in d)||('cook' in d)||('eat' in d);if(needs&&!people[myId]){openJoin();return}
+  if(d.work)startWork(d.work);else if(d.help)helpBuild(d.help);else if(d.sell)trade(d.sell,'sell');else if(d.ord)fillOrder(+d.ord);else if(d.claim)claimQ(d.claim);
+  else if(d.npcgo)npcGo(d.npcgo);else if(d.qty){QTY=+d.qty;renderShop()}else if(d.don)donate(d.don);else if('up' in d)upgrade();else if('cook' in d)cook();else if('eat' in d)eat();else if('edit' in d)openJoin(true)});
+
+/* ---------- render ---------- */
+function renderWork(){const n=meN();if(!n){$('#workP').innerHTML='<p>ادخل القرية لتبدأ العمل.</p>';return}const e=energy(n),m=maxE(n);
+  $('#workP').innerHTML=`<div class="en"><span class="enI">${PI.bolt}</span><div><b>الطاقة ${fmt(e)} / ${fmt(m)}</b><div class="sb"><i style="width:${e/m*100}%"></i></div><small>تتجدد نقطة كل ٣٠ دقيقة. وجبة من نار الطبخ تعطيك ${fmt(COOK_E)} طاقة.</small></div></div>${cookCard(n)}
+  ${WORKS.map(w=>{const tk=w.tr||w.k,j=jl(n.jobs[tk]);return`<div class="jrow"><button class="wk" data-work="${w.id}" ${e<2?'disabled':''} aria-label="${w.n}، يكلّف طاقتين"><span class="wkc">${w.ic}</span><span class="wkl">عمل −٢${PI.bolt}</span></button>
+    <div><b>${TRADES[tk].n}${w.far?' · المنجم':''}</b><small>${jtitle(tk,j.L)} · ${w.n}</small><div class="sb"><i style="width:${j.L>=50?100:j.rest/j.need*100}%"></i></div><small>${j.L>=50?'أعلى مستوى':`${fmt(j.rest)} / ${fmt(j.need)} خبرة للمستوى التالي`}</small></div>
+    <span class="sn">${fmt(j.L)}<small>/٥٠</small></span></div>`}).join('')}
+  <p class="hint">كل عمل لعبة قصيرة: كلما أتقنتها زاد حصادك وخبرتك. لكل حرفة ٥٠ مستوى، ويتغيّر لقبك فيها كل ١٠ مستويات.</p>`}
+function buildCard(n){const nx=HL[n.lv+1];
+  if(n.build){const end=buildEnd(myId,n),tot=Math.max(1,num(n.build.e)-num(n.build.s)),done=Math.min(1,(Date.now()-num(n.build.s))/tot+(num(n.build.e)-end)/tot),hc=Object.values(people).filter(q=>q?.help?.[myId]?.bs===n.build.s).length;
+    return`<p style="margin:0 0 6px">يُبنى الآن: <b>${HL[n.build.to].n}</b></p><div class="sb" style="height:14px"><i style="width:${Math.min(100,done*100)}%"></i></div><p style="margin:6px 0 0;font-weight:700" id="bLeft">بقي ${hms(end-Date.now())}</p><p class="hint">ساعدك ${fmt(hc)} من الجيران. كل مساعدة تُنقص ١٪ من الوقت المتبقي.</p>`}
+  return nx?`<p style="margin:0 0 8px">الدرجة التالية: <b>${nx.n}</b> · مدة البناء ${durTxt(nx.ms)}</p><div class="chips">${Object.entries(nx.cost).map(([k,v])=>`<span class="chip ${n.inv[k]>=v?'':'miss'}">${k==='coin'?PI.coin:ICON[k]}${fmt(n.inv[k])} / ${fmt(v)}</span>`).join('')}</div><button class="btn" data-up style="margin-top:12px">ابدأ بناء ${nx.n}</button>`:'<p style="margin:0">بيتك في أعلى درجة، ومعه جملك. ما شاء الله!</p>'}
+function renderMe(){const n=meN(),el=$('#meP');if(!n){el.innerHTML='<section class="card"><p>ادخل القرية لتصنع شخصيتك.</p></section>';return}
+  el.innerHTML=`<section class="card"><div class="who"><canvas id="meC" width="9" height="14" aria-label="شخصيتك"></canvas><div><h2>${esc(n.name||'ضيف')}</h2><p class="hint" style="margin:0">${mainTitle(n)} · ${HL[n.lv].n}</p><button class="btn ghost sm" data-edit>غيّر مظهرك</button></div></div></section>
+  <section class="card"><h2>حِرَفك</h2>${Object.keys(TRADES).map(k=>{const j=jl(n.jobs[k]);return`<div class="stat"><span class="sic">${ICON[k]}</span><b>${TRADES[k].n}</b><small>${jtitle(k,j.L)}</small><div class="sb"><i style="width:${j.L>=50?100:j.rest/j.need*100}%"></i></div><span class="sn">${fmt(j.L)}</span></div>`}).join('')}</section>
+  <section class="card"><h2>صفاتك</h2>${STATS.map(s=>{const x=n.st[s.k];return`<div class="stat"><span class="sic">${s.ic}</span><b>${s.n}</b><small>${s.d}</small><div class="sb"><i style="width:${(x%10)*10}%"></i></div><span class="sn">${fmt(lvl(x))}</span></div>`}).join('')}</section>
+  <section class="card"><h2>بيتك: ${HL[n.lv].n}</h2>${buildCard(n)}</section><section class="card"><h2>نار الطبخ</h2>${cookCard(n)}</section>
+  <section class="card"><h2>مخزونك</h2><div class="invg">${['coin','w','c','t','m','i','o'].map(k=>`<span class="iv">${k==='coin'?PI.coin:ICON[k]}<b>${fmt(n.inv[k])}</b><small>${k==='coin'?'درهم':RES[k]}</small></span>`).join('')}</div></section>`;
+  $('#meC').getContext('2d').drawImage(sprite(n.look,0),0,0)}
+function renderShop(){const n=meN();if(!n){$('#shopP').innerHTML='<p>ادخل القرية لتتسوّق.</p>';return}const d=dayId(),t=n.days[d]||{};
+  $('#shopP').innerHTML=`<div class="coins">${PI.coin}<b>${fmt(n.inv.coin)}</b> درهم</div>
+  <h3 style="margin:10px 0 2px">طلبات القرية اليوم</h3><p class="hint" style="margin:0 0 4px">ما تسلّمه يدخل خزينة القرية، وتدفع لك القرية ثمنه. ثلاثة طلبات جديدة كل يوم.</p>
+  ${orders(d).map((o,i)=>`<div class="shop"><span class="sic sm">${ICON[o.k]}</span><div><b>${fmt(o.q)} ${RES[o.k]}</b><small>عندك ${fmt(n.inv[o.k])} · تدفع القرية ${fmt(o.pay)} درهم</small></div><span></span>${t.o?.[i]?'<span class="qd">سُلّم</span>':`<button class="btn sm" data-ord="${i}" ${n.inv[o.k]>=o.q?'':'disabled'}>سلّم</button>`}</div>`).join('')}
+  <h3 style="margin:16px 0 6px">بيع في السوق</h3><div class="seg" role="group" aria-label="الكمية">${[1,5,10].map(q=>`<button data-qty="${q}" class="${QTY===q?'on':''}" aria-pressed="${QTY===q}">×${fmt(q)}</button>`).join('')}</div>
+  ${SHOP.map(s=>`<div class="shop"><span class="sic sm">${ICON[s.k]}</span><div><b>${RES[s.k]}</b><small>عندك ${fmt(n.inv[s.k])}</small></div><span></span><button class="btn sm ghost" data-sell="${s.k}">بِع +${fmt(s.sell*QTY)}</button></div>`).join('')}
+  <p class="hint">لا شراء في السوق: كل ما تملكه تجمعه بيدك من «العمل».</p>`}
+function render(){const today=dayId(),raw=people[myId],n=meN(),set=builtSet(village),{r,votes}=sumDay(today),tr=village?.treasury||{t:0,m:0,c:0};
+  drawWorld();hud();renderWork();renderMe();renderShop();renderQuests();$('#invSec').hidden=!OWNER;
+  $('#treasury').innerHTML=RK.map(k=>`<div class="res">${ICON[k]}<span>${RES[k]}</span><b>${fmt((Number(tr[k])||0)+r[k])}</b><span></span><span></span><em>+${fmt(r[k])} اليوم</em></div>`).join('');
+  $('#donate').innerHTML=RK.map(k=>`<button class="btn sm ghost" data-don="${k}">${ICON[k]} تبرّع بـ٥ ${RES[k]}${n?` (عندك ${fmt(n.inv[k])})`:''}</button>`).join('');
+  const pj=village?.proj;
+  if(pj){const b=BY[pj.b],tot=pj.e-pj.s,dn=Math.max(0,today-pj.s);$('#opts').innerHTML=`<div class="opt on" style="cursor:default"><span class="on-n">يُبنى الآن: ${b?.n||''}</span><span class="vc">بقي ${fmt(pj.e-today)} يوم</span><span class="od">يكتمل عند الثالثة عصر ${dayLabel(pj.e)}. يعود التصويت على المبنى التالي بعد اكتماله، وما تجمعونه الآن يُدّخر في الخزينة.</span><span class="bar"><i style="width:${tot?dn/tot*100:0}%"></i></span></div>`;$('#verdict').textContent='كل مبنى يحتاج من ٣ إلى ٦ أيام ليكتمل بعد فوزه بالتصويت.'}
+  else{
+  const opts=options(today,set),total=Object.values(votes).reduce((a,b)=>a+b,0),mine=td(raw).v;
+  $('#opts').innerHTML=opts.length?opts.map(o=>{const c=votes[o.id]||0;return`<button class="opt ${mine===o.id?'on':''}" data-v="${o.id}" aria-pressed="${mine===o.id}"><span class="on-n">${o.n}</span><span class="vc">${fmt(c)} صوت</span><span class="od">${o.d}</span><span class="chips">${RK.filter(k=>o.cost[k]).map(k=>`<span class="chip">${ICON[k]}${fmt(o.cost[k])}</span>`).join('')}</span><span class="bar"><i style="width:${total?c/total*100:0}%"></i></span></button>`}).join(''):'<p>اكتملت القرية! كل المباني قائمة.</p>';
+  const lead=winner(opts,votes),have=k=>(Number(tr[k])||0)+r[k];
+  $('#verdict').textContent=!opts.length?'شكراً لكل أهل القرية.':!lead?'لم يصوّت أحد بعد. صوتك يحسم!':RK.every(k=>have(k)>=lead.cost[k])?`إذا بقي التصويت هكذا، يبدأ بناء «${lead.n}» عند الثالثة عصراً ويكتمل بعد ${fmt(lead.days)} أيام.`:`«${lead.n}» في المقدمة، لكن ينقص الخزينة: ${RK.filter(k=>have(k)<lead.cost[k]).map(k=>`${fmt(lead.cost[k]-have(k))} ${RES[k]}`).join('، ')}.`}
+  const t=td(raw),left=Math.max(0,3-(t.p||0));$('#play').disabled=!!raw&&!left;$('#play').textContent=raw?'العب الآن':'ادخل القرية لتلعب';
+  $('#plays').textContent=raw?`بقي لك ${fmt(left)} من 3 محاولات اليوم`:'';
+  const invN=raw?Object.values(people).filter(p=>p.by===raw.code).length:0;
+  $('#inv').value=raw?INVITE_BASE+'#inv-'+raw.code:'ادخل القرية لتحصل على رابطك';
+  $('#copy').disabled=!raw;$('#invN').textContent=fmt(invN);
+  $('#invT').textContent=invN>=10?'شيخ القرية':invN>=3?`وجيه. بقي ${fmt(10-invN)} لتصبح شيخ القرية`:`صديق دخلوا برابطك. بقي ${fmt(3-invN)} لتصبح وجيهاً`;
+  const ps=Object.entries(people).map(([id,p])=>({id,p:norm(p),s:RK.reduce((a,k)=>a+(Number(td(p,today).r?.[k])||0),0)})).sort((a,b)=>b.s-a.s);
+  $('#people').innerHTML=ps.length?ps.map(({id,p,s})=>{const c=Object.values(people).filter(q=>q.by&&q.by===p.code).length,bd=building(id,people[id]);return`<li class="${id===myId?'me':''}"><i style="background:${CLOTH[p.look.c]};border:2px solid #5e3b1e"></i><b>${esc(p.name||'ضيف')}</b><span class="n">${canHelp(id)?`<button class="btn sm" data-help="${esc(id)}">ساعد</button>`:fmt(s)}</span><small>${mainTitle(p)} · ${HL[effLv(id,people[id])].n}${bd?' · يبني الآن':''}${c>=10?' · شيخ القرية':c>=3?' · وجيه':''}</small></li>`}).join(''):'<li>لا أحد هنا بعد. كن أول من يسكن القرية!</li>';
+  const lg=village?.log||[],ln=e=>BY[e.b]?.n||'';$('#log').innerHTML=lg.length?lg.map(e=>`<li>${e.k==='start'?`فاز «${ln(e)}» وبدأ بناؤه`:e.k==='done'?`اكتمل بناء «${ln(e)}»`:e.k==='short'||e.ok===false?`فاز «${ln(e)}» بالتصويت لكن الخزينة لم تكفِ، فبقيت الموارد للغد`:`بُني «${ln(e)}»`}<small>${dayLabel(e.d)}</small></li>`).join(''):'<li>لم يُبنَ شيء بعد. أول مبنى يبدأ بعد أول تصويت.<small>القرية تبدأ بموقد وخيام.</small></li>'}
+let tn=0;
+const clockF=new Intl.DateTimeFormat('ar-KW',{timeZone:'Asia/Kuwait',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+function tick(){$('#cd').textContent=clockF.format(new Date());if(dayId()!==curDay){curDay=dayId();resolve();render()}
+  for(const l of LABELS)if(l.fn&&l.el)l.el.textContent=l.fn();
+  const raw=people[myId];if(raw?.cook){const l=num(raw.cook.e)-Date.now();document.querySelectorAll('.cookLeft').forEach(e=>e.textContent=`يجهز بعد ${hms(l)}`);if(l<=0&&!raw.cook.ok){raw.cook.ok=1;render();toast('الطعام جاهز! كُل من نار الطبخ.')}}if(raw?.build){if(!building(myId,raw))checkBuild();else{const b=$('#bLeft');if(b)b.textContent=`بقي ${hms(buildEnd(myId,raw)-Date.now())}`}}
+  if(++tn%10===0){hud();if(!$('#drawer').hidden&&$('#drawer').dataset.cur==='work')renderWork()}}
+
+/* ---------- character maker ---------- */
+let LOOK={s:2,c:0,h:0},EDIT=false,prevT=0;
+function drawSw(){$('#swS').innerHTML=SKIN.map((c,i)=>`<button type="button" data-sw="s" data-i="${i}" class="${LOOK.s===i?'on':''}" style="background:${c}" aria-label="بشرة ${i+1}" aria-pressed="${LOOK.s===i}"></button>`).join('');
+  $('#swC').innerHTML=CLOTH.map((c,i)=>`<button type="button" data-sw="c" data-i="${i}" class="${LOOK.c===i?'on':''}" style="background:${c}" aria-label="ثوب ${i+1}" aria-pressed="${LOOK.c===i}"></button>`).join('');
+  $('#swH').innerHTML=HEAD.map((h,i)=>`<button type="button" data-sw="h" data-i="${i}" class="${LOOK.h===i?'on':''}" style="background:${h.p?`repeating-linear-gradient(45deg,${h.c} 0 5px,${h.p} 5px 8px)`:h.c}" aria-label="${h.n}" title="${h.n}" aria-pressed="${LOOK.h===i}"></button>`).join('')}
+$('#joinF').addEventListener('click',e=>{const b=e.target.closest('[data-sw]');if(!b)return;LOOK={...LOOK,[b.dataset.sw]:+b.dataset.i};drawSw()});
+function openJoin(edit){EDIT=!!edit&&!!people[myId];const n=meN();LOOK=EDIT?{...n.look}:{s:2,c:0,h:0};$('#nm').value=EDIT?(n.name||''):'';$('#nm').disabled=EDIT;
+  $('#jS').textContent=EDIT?'يمكنك تغيير شكلك، أما اسمك فثابت.':'اختر اسمك وشكلك. انتبه: لا يمكن تغيير الاسم بعد دخول القرية.';
+  $('#jT').textContent=EDIT?'غيّر مظهرك':'اصنع شخصيتك';$('#jGo').textContent=EDIT?'احفظ':'ادخل القرية';$('#skip').textContent=EDIT?'إلغاء':'أتفرّج فقط';
+  drawSw();$('#join').hidden=false;let f=0;clearInterval(prevT);const pc=$('#jPrev').getContext('2d');
+  prevT=setInterval(()=>{pc.clearRect(0,0,9,14);pc.drawImage(sprite(LOOK,f=(f+1)%4),0,0)},170);setTimeout(()=>$('#nm').focus(),50)}
+const closeJoin=()=>{$('#join').hidden=true;clearInterval(prevT)};
+$('#skip').onclick=closeJoin;
+$('#joinF').addEventListener('submit',e=>{e.preventDefault();const name=$('#nm').value.trim().slice(0,16)||'ضيف',old=people[myId];
+  if(old){saveMe({...cl(old),look:{...LOOK}})}
+  else{const code=Math.random().toString(36).slice(2,9).replace(/[^a-z0-9]/g,'x');saveMe({name,look:{...LOOK},code,by:invFrom,joined:Date.now(),days:{},inv:{coin:20,t:0,m:0,c:0,w:0},st:{b:0,h:0,w:0,he:0,l:0},jobs:{w:0,t:0,c:0,m:0},lv:1});toast('أهلاً بك في ارماديلو! ابدأ من «العمل» لتجمع مواد بيتك.')}
+  closeJoin()});
+
+$('#opts').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const me=people[myId];if(!me){openJoin();return}
+  const p=norm(cl(me)),d=dayId();p.days[d]={...td(p,d),v:b.dataset.v};bumpQ(p,'vote');saveMe(p)});
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#inv').value);$('#copy').textContent='نُسخ!'}catch(e){$('#inv').select();$('#copy').textContent='انسخه يدوياً'}setTimeout(()=>$('#copy').textContent='انسخ',2000)};
+
+/* ---------- mini-game ---------- */
+let G=null;const cv=$('#cv'),cx=cv.getContext('2d'),W=480,H=400;
+function drawItem(it){const{x,y}=it;cx.save();cx.translate(x,y);
+  if(it.k==='t'){cx.fillStyle='#6b3a1a';cx.beginPath();cx.ellipse(0,0,8,11,0,0,7);cx.fill();cx.fillStyle='#a0612e';cx.beginPath();cx.ellipse(-3,-3,2,4,0,0,7);cx.fill()}
+  else if(it.k==='m'){cx.fillStyle='#2a93b8';cx.beginPath();cx.moveTo(0,-13);cx.bezierCurveTo(9,-2,10,4,10,6);cx.arc(0,6,10,0,Math.PI);cx.bezierCurveTo(-10,4,-9,-2,0,-13);cx.fill()}
+  else if(it.k==='c'){cx.fillStyle='#c0643a';cx.fillRect(-13,-7,26,14);cx.strokeStyle='#0003';cx.strokeRect(-13,-7,26,14)}
+  else{cx.fillStyle='#2b1a10';cx.beginPath();cx.ellipse(0,0,11,6,0,0,7);cx.fill();[[-12,4],[12,4]].forEach(([a,b])=>{cx.beginPath();cx.arc(a,b,4,0,7);cx.fill()});cx.strokeStyle='#2b1a10';cx.lineWidth=4;cx.beginPath();cx.moveTo(0,-4);cx.quadraticCurveTo(14,-20,2,-22);cx.stroke()}
+  cx.restore()}
+function draw(left){cx.setTransform(cv.width/W,0,0,cv.height/H,0,0);const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#f6e3b8');g.addColorStop(1,'#f0ac6c');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  cx.fillStyle='#e1aa62';cx.beginPath();cx.moveTo(0,H-40);cx.quadraticCurveTo(W*.4,H-80,W,H-46);cx.lineTo(W,H);cx.lineTo(0,H);cx.fill();
+  for(const it of G.items)drawItem(it);
+  cx.fillStyle='#d49a58';cx.fillRect(0,H-12,W,12);
+  const U=6,fr=G.mov>0?Math.floor(G.step/18)%4:0,left0=Math.round(G.bx/U)*U-27,top=H-12-84;cx.imageSmoothingEnabled=false;
+  if(!(G.stun>0&&Math.floor(G.stun/100)%2)){cx.drawImage(sprite(G.look,fr),left0,top,54,84);
+    cx.fillStyle=SKIN[G.look.s]||SKIN[2];cx.fillRect(left0+6,top+6*U-30,U,32);cx.fillRect(left0+42,top+6*U-30,U,32)}
+  const by=top+6*U-30;cx.fillStyle=G.stun>0?'#b33':'#9a6a35';cx.fillRect(left0-12,by-24,78,6);cx.fillRect(left0-6,by-18,66,12);cx.fillRect(left0,by-6,54,6);
+  cx.fillStyle='#6e4a22';for(let i=0;i<5;i++)cx.fillRect(left0-6+i*15,by-18,3,12);
+  const acc=G.total?Math.round(G.caught/G.total*100):100;
+  $('#gTime').textContent=`${fmt(Math.ceil(left/1000))} ثانية`;$('#gScore').textContent=RK.map(k=>`${RES[k]} ${fmt(G.sc[k])}`).join(' · ')+` · الدقة ${fmt(acc)}٪`}
+function loop(now){if(!G)return;const dt=Math.min(50,now-G.last);G.last=now;const left=20000-(now-G.t0);if(left<=0){finish();return}
+  G.spawn-=dt;if(G.spawn<=0){G.spawn=360+Math.random()*260;const r=Math.random();G.items.push({k:r<.13?'s':RK[Math.floor(Math.random()*3)],x:20+Math.random()*(W-40),y:-16,v:.12+Math.random()*.1+(20000-left)/20000*.09})}
+  if(G.stun>0)G.stun-=dt;else{if(G.keys.l)G.bx-=.5*dt;if(G.keys.r)G.bx+=.5*dt}G.bx=Math.max(40,Math.min(W-40,G.bx));const mvd=Math.abs(G.bx-G.pbx);G.pbx=G.bx;G.step+=mvd;G.mov=mvd>.3?140:Math.max(0,G.mov-dt);
+  const cy=H-12-84+6*6-30-24;
+  for(const it of G.items){it.y+=it.v*dt;if(!it.hit&&it.y>cy-8&&it.y<cy+22&&Math.abs(it.x-G.bx)<40){it.hit=1;if(it.k==='s'){G.stun=900;G.stung++}else{G.sc[it.k]++;G.caught++;G.total++}}
+    else if(!it.hit&&it.y>=H+20&&it.k!=='s')G.total++}
+  G.items=G.items.filter(i=>!i.hit&&i.y<H+20);draw(left);G.raf=requestAnimationFrame(loop)}
+let closeT=0;
+function finish(now){if(!G)return;cancelAnimationFrame(G.raf);const{sc,day,caught,total,stung}=G;G=null;const p=norm(cl(people[myId]));const t=p.days[day]?cl(p.days[day]):{r:{t:0,m:0,c:0},p:1};t.r=t.r||{};
+  for(const k of RK)t.r[k]=num(t.r[k])+sc[k];p.days[day]=t;const wage=caught+Math.floor(lvl(p.st.w)/3);p.inv.coin+=wage;p.st.w+=3;p.st.he+=1;bumpQ(p,'play');saveMe(p);
+  const pct=total?Math.round(caught/total*100):0,rate=pct>=85?'ممتاز!':pct>=60?'أحسنت':pct>=35?'لا بأس':'حاول مرة أخرى',got=RK.map(k=>`${fmt(sc[k])} ${RES[k]}`).join('، ');
+  $('#gPct').textContent=`${fmt(pct)}٪`;$('#gRate').textContent=rate;$('#gBar').style.width=pct+'%';
+  $('#gRes').textContent=`التقطت ${fmt(caught)} من ${fmt(total)}${stung?`، ولسعتك ${fmt(stung)} عقرب`:''}. جمعت ${got} للقرية، وكسبت ${fmt(wage)} درهم.`;$('#gEnd').hidden=false;
+  toast(`${rate} دقتك ${fmt(pct)}٪ · +${fmt(wage)} درهم`);clearTimeout(closeT);if(now)$('#game').hidden=true;else closeT=setTimeout(()=>{$('#game').hidden=true},2800)}
+function toast(m){const e=$('#toast');e.textContent=m;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,5000)}
+$('#play').onclick=()=>{const me=people[myId];if(!me){openJoin();return}const d=dayId(),t=td(me,d);if((t.p||0)>=3)return;const n=norm(me);
+  const p=cl(me);p.days=p.days||{};p.days[d]={...cl(t),p:(t.p||0)+1};saveMe(p);$('#game').hidden=false;$('#gEnd').hidden=true;
+  const now=performance.now();clearTimeout(closeT);$('#drawer').hidden=true;markBar();G={items:[],bx:W/2,pbx:W/2,step:0,mov:0,caught:0,total:0,stung:0,look:n.look,sc:{t:0,m:0,c:0},t0:now,last:now,stun:0,spawn:0,day:d,keys:{}};G.raf=requestAnimationFrame(loop);cv.focus()};
+$('#gClose').onclick=()=>{if(G)finish(true);else{clearTimeout(closeT);$('#game').hidden=true}};
+const mv=e=>{if(!G||G.stun>0)return;const r=cv.getBoundingClientRect();G.bx=(e.clientX-r.left)/r.width*W};
+cv.addEventListener('pointermove',mv);cv.addEventListener('pointerdown',mv);cv.tabIndex=0;
+addEventListener('keydown',e=>{if(!G)return;if(e.key==='ArrowLeft'){G.keys.l=1;e.preventDefault()}if(e.key==='ArrowRight'){G.keys.r=1;e.preventDefault()}});
+addEventListener('keyup',e=>{if(!G)return;if(e.key==='ArrowLeft')G.keys.l=0;if(e.key==='ArrowRight')G.keys.r=0});
+
+/* ---------- work mini-games ---------- */
+let WG=null,wCloseT=0;const wc=$('#wc'),wx=wc.getContext('2d');
+const R=(x,y,w,h,c)=>{wx.fillStyle=c;wx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
+function wbg(a,b){const g=wx.createLinearGradient(0,0,0,H);g.addColorStop(0,a);g.addColorStop(1,b);wx.fillStyle=g;wx.fillRect(0,0,W,H);R(0,H-60,W,60,'#e1aa62');R(0,H-20,W,20,'#d49a58')}
+function wpalm(x,base,h,rot){wx.save();wx.translate(x,base);wx.rotate(rot||0);for(let i=0;i<h;i+=12)R(-14+((i/12)%2?2:0),-i-12,28,12,(i/12)%2?'#8a5a2b':'#7a4f22');
+  wx.translate(0,-h);for(const a of[-3.0,-2.5,-2.0,-1.5,-1.1,-.6,-.1]){wx.save();wx.rotate(a);R(0,-7,95,14,'#4f7d2c');R(45,-3,50,8,'#7da447');wx.restore()}R(-10,-6,20,16,'#8a4a1a');wx.restore()}
+const bar=(v,col,zones)=>{R(60,22,360,28,'#5e3b1e');R(64,26,352,20,'#efd9ae');if(zones)zones();else R(64,26,352*Math.max(0,Math.min(1,v)),20,col)};
+const pop=(g,s,x,y,c)=>g.fx.push({s,x,y,c:c||'#fff',t:800});
+const mineGame=(ore)=>({init:()=>({max:6,N:6,hit:0,r:140,spd:.13,anim:0,cracks:[],end:0}),
+  step(g,dt){g.anim=Math.max(0,g.anim-dt/240);if(g.hit>=g.N){g.end+=dt;if(g.end>900)g.over=1;return}g.r-=g.spd*dt;
+    if(g.r<6){g.hit++;pop(g,'فاتت',240,120,'#c23b2e');g.r=140}$('#wInfo').textContent=`ضربة ${fmt(Math.min(g.hit+1,g.N))} من ${fmt(g.N)} · نقاط ${fmt(g.score)}`},
+  down(g){if(g.hit>=g.N||g.anim>.5)return;const d=Math.abs(g.r-34);let s=0,t='خطأ',c='#c23b2e';if(d<=10){s=1;t='ممتاز!';c='#2e7d32'}else if(d<=24){s=.5;t='قريب';c='#b7791f'}
+    g.score+=s;g.hit++;g.anim=1;if(s){const a=Math.random()*6.283;g.cracks.push([Math.cos(a),Math.sin(a),20+Math.random()*40])}pop(g,t,240,110,c);g.r=140;g.spd+=.02},
+  draw(g){wbg('#7d6a52','#5e4d3a');R(0,0,W,H,'#6e5c45');for(let i=0;i<14;i++)R((i*97)%W,(i*61)%300+20,60,30,i%2?'#7d6a52':'#5e4d3a');
+    const cx=240,cy=210,c1=ore==='i'?'#b5562e':'#2a2622',c2=ore==='i'?'#d9824a':'#55504a';
+    R(cx-90,cy-60,180,120,'#8f7a5e');R(cx-70,cy-74,140,148,'#8f7a5e');
+    for(const[a,b]of[[-30,-20],[10,-34],[28,4],[-12,16],[-40,14],[20,30],[0,-4]])R(cx+a-9,cy+b-7,18,14,c1);for(const[a,b]of[[-24,-16],[16,-30],[32,8],[-6,20]])R(cx+a-3,cy+b-3,6,5,c2);
+    wx.strokeStyle='#2a170b';wx.lineWidth=4;for(const[x,y,l]of g.cracks){wx.beginPath();wx.moveTo(cx,cy);wx.lineTo(cx+x*l*.5+6,cy+y*l*.5-4);wx.lineTo(cx+x*l,cy+y*l);wx.stroke()}
+    if(g.hit<g.N){wx.strokeStyle='#e9c46a';wx.lineWidth=6;wx.beginPath();wx.arc(cx,cy,34,0,7);wx.stroke();wx.strokeStyle='#fff';wx.lineWidth=5;wx.beginPath();wx.arc(cx,cy,Math.max(2,g.r),0,7);wx.stroke()}
+    else{R(cx-20,cy-16,40,32,c1);R(cx-12,cy-10,10,8,c2)}
+    wx.drawImage(sprite(g.look,0),70,H-20-84,54,84);
+    const ang=g.anim>0?(-.2+(1-g.anim)*-1.6):-1.8;wx.save();wx.translate(120,H-72);wx.rotate(ang+Math.PI/2);R(-3,-80,6,80,'#6b3f1f');R(-22,-90,44,8,'#5e6a75');R(-24,-88,6,10,'#5e6a75');R(18,-88,6,10,'#5e6a75');wx.restore()}});
+const GAMES={iron:mineGame('i'),coal:mineGame('o'),
+wood:{init:()=>({max:6,N:6,sw:0,pos:0,dir:1,spd:.00055,zc:.5,zw:.2,anim:0,notch:0,fall:0,shake:0}),
+  step(g,dt){if(g.fall){g.fall+=dt;if(g.fall>1200)g.over=1;return}g.pos+=g.dir*g.spd*dt;if(g.pos>1){g.pos=1;g.dir=-1}if(g.pos<0){g.pos=0;g.dir=1}
+    g.anim=Math.max(0,g.anim-dt/260);g.shake=Math.max(0,g.shake-dt);if(g.sw>=g.N&&g.anim<=0)g.fall=1},
+  down(g){if(g.fall||g.sw>=g.N||g.anim>.5)return;const d=Math.abs(g.pos-g.zc);let s=0,t='خطأ',c='#c23b2e';
+    if(d<g.zw/2){s=1;t='ممتاز!';c='#2e7d32'}else if(d<g.zw/2+.09){s=.5;t='قريب';c='#b7791f'}
+    g.score+=s;g.notch+=s;g.sw++;g.anim=1;g.shake=s?0:250;pop(g,t,330,140,c);g.zc=.15+Math.random()*.7;g.zw=Math.max(.1,g.zw-.02);g.spd+=.00012},
+  draw(g){wbg('#f6e3b8','#f0ac6c');
+    bar(0,0,()=>{R(64+352*(g.zc-g.zw/2-.09),26,352*(g.zw+.18),20,'#e9c46a');R(64+352*(g.zc-g.zw/2),26,352*g.zw,20,'#4f8a3a');R(64+352*g.pos-3,16,6,40,'#2a170b')});
+    const rot=g.fall?Math.min(1.45,(g.fall/1200)**2*1.45):0;wpalm(330+(g.shake?(Math.random()-.5)*8:0),H-28,220,rot);
+    if(!g.fall&&g.notch>0){wx.fillStyle='#3a2414';wx.beginPath();wx.moveTo(316,H-84);wx.lineTo(316+g.notch*3,H-90);wx.lineTo(316,H-96-g.notch*2);wx.fill()}
+    wx.drawImage(sprite(g.look,0),186,H-20-84,54,84);
+    const ang=g.anim>0?(-.2+(1-g.anim)*-1.6):-1.8;wx.save();wx.translate(236,H-72);wx.rotate(ang+Math.PI/2);R(-3,-72,6,72,'#8a5a2b');R(-3,-86,28,18,'#8f98a1');R(-3,-86,28,4,'#c9d1d8');wx.restore();
+    $('#wInfo').textContent=`ضربة ${fmt(Math.min(g.sw+1,g.N))} من ${fmt(g.N)} · نقاط ${fmt(g.score)}`}},
+dates:{init:()=>({max:0,T:12000,nx:500,cl:[[-95,-10],[-55,25],[0,0],[55,25],[95,-10],[-28,48],[28,48]].map(([x,y])=>({x:240+x,y:235+y,r:0,fall:0,fy:0}))}),
+  step(g,dt,el){if(el>=g.T&&!g.cl.some(c=>c.r>0||c.fall)){g.over=1;return}g.nx-=dt;
+    if(el<g.T&&g.nx<=0){const free=g.cl.filter(c=>c.r<=0&&!c.fall);if(free.length){free[Math.floor(Math.random()*free.length)].r=Math.max(650,1200-el*.04);g.max++}g.nx=520+Math.random()*420-el*.015}
+    for(const c of g.cl){if(c.r>0){c.r-=dt;if(c.r<=0){c.fall=1;c.fy=c.y;pop(g,'سقط',c.x,c.y-26,'#c23b2e')}}if(c.fall){c.fy+=dt*.45;if(c.fy>H-30)c.fall=0}}
+    $('#wInfo').textContent=`${fmt(Math.max(0,Math.ceil((g.T-el)/1000)))} ثانية · جنيت ${fmt(g.score)}`},
+  down(g,x,y,key){const c=g.cl.find(c=>c.r>0&&(key||Math.hypot(x-c.x,y-c.y)<46));if(c){c.r=0;g.score++;pop(g,'+١',c.x,c.y-28,'#2e7d32')}},
+  draw(g,el){wbg('#cfe8f0','#f3d9a8');wpalm(240,H-20,140,0);
+    const cl=(x,y,col,sz)=>{for(const[dx,dy]of[[-10,-6],[0,-8],[10,-6],[-6,4],[6,4],[0,14]])R(x+dx*sz-6*sz,y+dy*sz-7*sz,12*sz,14*sz,col)};
+    for(const c of g.cl){if(c.r>0){if(Math.floor(el/120)%2)R(c.x-34,c.y-34,68,68,'rgba(255,214,80,.55)');cl(c.x,c.y,'#6b3a1a',1.25);R(c.x-2,c.y-30,4,10,'#e9c46a')}else cl(c.x,c.y,'#c9b04a',.8);
+      if(c.fall)cl(c.x,c.fy,'#6b3a1a',1)}
+    R(196,H-52,88,32,'#9a6a35');R(190,H-56,100,8,'#7a4f22')}},
+clay:{init:()=>({max:30,T:9000,stone:0,ns:1300,dig:0}),
+  step(g,dt,el){if(el>=g.T){g.over=1;return}g.dig=Math.max(0,g.dig-dt/140);if(g.stone>0)g.stone-=dt;else{g.ns-=dt;if(g.ns<=0){g.stone=700;g.ns=800+Math.random()*900}}
+    $('#wInfo').textContent=`${fmt(Math.max(0,Math.ceil((g.T-el)/1000)))} ثانية · حفرت ${fmt(g.score)} من ${fmt(g.max)}`},
+  down(g){if(g.stone>0){g.score=Math.max(0,g.score-3);pop(g,'حجر! −٣',240,190,'#c23b2e');g.stone=0;g.ns=700}else{g.score=Math.min(g.max,g.score+1);g.dig=1}},
+  draw(g){wbg('#f6e3b8','#f0ac6c');bar(g.score/g.max,'#c47b45');
+    wx.fillStyle='#9a5530';wx.beginPath();wx.moveTo(90,300);wx.lineTo(140,268);wx.lineTo(250,262);wx.lineTo(360,276);wx.lineTo(392,304);wx.lineTo(330,334);wx.lineTo(160,336);wx.fill();
+    wx.fillStyle='#6e3a20';wx.beginPath();wx.moveTo(150,302);wx.lineTo(190,282);wx.lineTo(300,284);wx.lineTo(340,306);wx.lineTo(290,322);wx.lineTo(180,322);wx.fill();
+    const ph=8+g.score*2.6;wx.fillStyle='#c47b45';wx.beginPath();wx.moveTo(390,H-22);wx.lineTo(475,H-22);wx.lineTo(440,H-22-ph);wx.fill();
+    if(g.stone>0){R(212,270,56,36,'#8f98a1');R(220,262,40,10,'#b9c0c6');wx.fillStyle='#c23b2e';wx.font='bold 46px Tajawal';wx.textAlign='center';wx.fillText('!',240,240)}
+    wx.drawImage(sprite(g.look,0),96,H-20-84-40,54,84);wx.save();wx.translate(150,H-120);wx.rotate(g.dig?1:.25);R(-3,0,6,84,'#8a5a2b');R(-13,82,26,24,'#8f98a1');wx.restore()}},
+water:{init:()=>({max:3,N:3,round:0,lvl:0,hold:0,a:.66,b:.8,wait:0}),
+  step(g,dt){if(g.wait>0){g.wait-=dt;if(g.wait<=0){if(g.round>=g.N){g.over=1;return}g.lvl=0;const w=Math.max(.08,.14-g.round*.03);g.a=.5+Math.random()*.3;g.b=g.a+w}return}
+    if(g.hold){g.lvl+=dt*(.0004+g.round*.00012);if(g.lvl>=1.08){g.hold=0;this.judge(g)}}
+    $('#wInfo').textContent=`قربة ${fmt(Math.min(g.round+1,g.N))} من ${fmt(g.N)} · نقاط ${fmt(g.score)}`},
+  judge(g){let s=0,t='فاض الماء!',c='#c23b2e';if(g.lvl>=g.a&&g.lvl<=g.b){s=1;t='ممتاز!';c='#2e7d32'}else if(g.lvl<1&&g.lvl>=g.a-.07&&g.lvl<=g.b+.07){s=.5;t='قريب';c='#b7791f'}else if(g.lvl<g.a)t='قليل';
+    g.score+=s;g.round++;g.wait=850;pop(g,t,240,70,c)},
+  down(g){if(g.wait>0||g.round>=g.N)return;g.hold=1},
+  up(g){if(g.hold){g.hold=0;this.judge(g)}},
+  draw(g){wbg('#cfe8f0','#f3d9a8');R(0,H-60,W,40,'#3aa6c4');R(0,H-60,W,6,'#6cc3da');
+    const x=190,y=96,w=100,h=220,fh=Math.min(1,g.lvl)*h;R(x-6,y-6,w+12,h+12,'#5e3b1e');R(x,y,w,h,'#efe2c4');R(x,y+h-fh,w,fh,'#2a93b8');R(x,y+h-fh,w,4,'#6cc3da');
+    if(g.lvl>1)R(x-24,y-12,w+48,10,'#2a93b8');
+    R(x-16,y+h-g.b*h,10,(g.b-g.a)*h,'#4f8a3a');R(x+w+6,y+h-g.b*h,10,(g.b-g.a)*h,'#4f8a3a');R(x,y+h-g.b*h,w,2,'#2e5e22');R(x,y+h-g.a*h,w,2,'#2e5e22');
+    R(x+w/2-32,40,64,22,'#9a6a3c');R(x+w/2-24,36,48,6,'#7a4f22');if(g.hold)R(x+w/2-4,62,8,Math.max(0,y+h-fh-62),'#5cc0e0');
+    wx.drawImage(sprite(g.look,0),336,H-20-84,54,84)}}};
+const PLACE={wood:'مكان الاحتطاب',dates:'نخيل التمر',clay:'حفرة الطين',water:'الواحة',iron:'المنجم',coal:'المنجم'};
+function startWork(id){const w=WORKS.find(x=>x.id===id),n=meN();if(!n){openJoin();return}if(WG||PEND)return;
+  if(energy(n)<2){toast('طاقتك لا تكفي. تتجدد نقطة كل ٣٠ دقيقة، أو كُل من نار الطبخ في بيتك.');return}
+  $('#drawer').hidden=true;markBar();const wk=WK[myId];
+  if(!wk||still){launchWork(id);return}
+  route(wk,w.at[0]+(Math.random()-.5)*.4,w.at[1]+(Math.random()-.5)*.4);wk.wait=0;wk.fast=Math.max(3.5,Math.hypot(w.at[0]-wk.x,w.at[1]-wk.y)/7);wk.goal=id;PEND=id;FOLLOW=true;
+  toast(`في الطريق إلى ${PLACE[id]}…`);clearTimeout(pendT);pendT=setTimeout(()=>{if(PEND===id&&wk.goal){wk.goal=null;wk.fast=0;wk.path=[];FOLLOW=false;launchWork(id)}},25000)}
+function launchWork(id){PEND=null;clearTimeout(pendT);const w=WORKS.find(x=>x.id===id),n=meN();if(!n||WG)return;const e=energy(n);
+  if(e<2){toast('طاقتك لا تكفي. تتجدد نقطة كل ٣٠ دقيقة، أو كُل من نار الطبخ في بيتك.');return}
+  setEnergy(n,e-2);saveMe(n);
+  $('#wT').textContent=w.n;$('#wHint').textContent=w.hint;$('#wEnd').hidden=true;$('#wgame').hidden=false;$('#drawer').hidden=true;markBar();clearTimeout(wCloseT);
+  const now=performance.now();WG={id,look:n.look,t0:now,last:now,score:0,fx:[],...GAMES[id].init()};WG.raf=requestAnimationFrame(wloop);wc.focus()}
+function wloop(now){if(!WG)return;const g=WG,dt=Math.min(50,now-g.last);g.last=now;GAMES[g.id].step(g,dt,now-g.t0);
+  wx.setTransform(wc.width/W,0,0,wc.height/H,0,0);wx.imageSmoothingEnabled=false;GAMES[g.id].draw(g,now-g.t0);
+  wx.textAlign='center';wx.font='bold 30px Tajawal,sans-serif';for(const f of g.fx){f.t-=dt;f.y-=dt*.05;wx.globalAlpha=Math.max(0,f.t/800);wx.fillStyle='#2a170b';wx.fillText(f.s,f.x+2,f.y+2);wx.fillStyle=f.c;wx.fillText(f.s,f.x,f.y)}wx.globalAlpha=1;g.fx=g.fx.filter(f=>f.t>0);
+  if(g.over){wEnd();return}g.raf=requestAnimationFrame(wloop)}
+function wEnd(){const g=WG;cancelAnimationFrame(g.raf);WG=null;const perf=Math.max(0,Math.min(1,g.score/Math.max(1,g.max))),r=workDone(g.id,perf),pct=Math.round(perf*100);
+  $('#wPct').textContent=`${fmt(pct)}٪`;$('#wRate').textContent=pct>=85?'ممتاز!':pct>=60?'أحسنت':pct>=35?'لا بأس':'حاول مرة أخرى';
+  $('#wRes').textContent=r?`+${fmt(r.q)} ${RES[r.k]}${r.lucky?' (ضربة حظ!)':''}${r.up?` · صعدت إلى المستوى ${fmt(r.up)}`:''}${r.title?` · لقبك الجديد: ${r.title}`:''}`:'';
+  $('#wEnd').hidden=false;if(r)toast(`${r.title?`مبروك! صرت «${r.title}» · `:''}+${fmt(r.q)} ${RES[r.k]}`);
+  if(g.quit)$('#wgame').hidden=true;else wCloseT=setTimeout(()=>{$('#wgame').hidden=true},r?.title?4200:2600)}
+const wpos=e=>{const r=wc.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]};
+wc.tabIndex=0;wc.style.touchAction='none';
+wc.addEventListener('pointerdown',e=>{if(!WG)return;e.preventDefault();const[x,y]=wpos(e);GAMES[WG.id].down?.(WG,x,y)});
+addEventListener('pointerup',()=>{if(WG)GAMES[WG.id].up?.(WG)});addEventListener('pointercancel',()=>{if(WG)GAMES[WG.id].up?.(WG)});
+addEventListener('keydown',e=>{if(!WG||e.code!=='Space')return;e.preventDefault();if(!e.repeat)GAMES[WG.id].down?.(WG,W/2,H/2,true)});
+addEventListener('keyup',e=>{if(WG&&e.code==='Space')GAMES[WG.id].up?.(WG)});
+$('#wClose').onclick=()=>{if(WG){WG.over=1;WG.quit=1}else{clearTimeout(wCloseT);$('#wgame').hidden=true}};
+
+/* ---------- inside the majlis ---------- */
+let MJ=0;const mjc=$('#mjc'),mx2=mjc.getContext('2d');
+/* المقرود as a sheikh: a horse in white ghutra, black agal and a gold-trimmed bisht, sitting cross-legged */
+const SHEIKH=petSpr([
+"......WWWWWWW......",".....WWWWWWWWW.....",".....AAAAAAAAA.....","....WWHHHHHHHWW....","....WWHKHHHKHWW....","....WW.HHHHH.WW....",
+"....WW.HHHHH.WW....","....WW.HHzHH.WW....",".....W.MMMMM.W.....",".......MNMNM.......",".......MMMMM.......","....BBBBTTTBBBB....",
+"...BGBBBTTTBBBGB...","..BBGBBBTTTBBBGBB..","..BBGBBBTTTBBBGBB..",".FBBGBBBTTTBBBGBBF.","..BBGBBBTTTBBBGBB..",".BBBBBBBTTTBBBBBBB.",
+"TTTTTTTTTTTTTTTTTTT",".LL.............LL."],{W:'#f4efe4',A:'#1a1a1a',H:'#7a4622',K:'#1a0f08',z:'#efe3cf',M:'#a8703c',N:'#2a170b',B:'#2a1d15',G:'#e9c46a',T:'#f4efe4',F:'#5e3418',L:'#3a2414'});
+const FALCON=[petSpr(["K.....K","KK...KK",".KBBBK.","..BYB..","...B..."],{K:'#5e3b1e',B:'#8a6a3c',Y:'#e9c46a'}),petSpr([".......","KKBBBKK","..BYB..","...B..."],{K:'#5e3b1e',B:'#8a6a3c',Y:'#e9c46a'})];
+function mjDraw(t){const x=mx2,R2=(a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(Math.round(a),Math.round(b),w,h)};x.imageSmoothingEnabled=false;
+  /* tent: dark goat-hair ceiling and walls */
+  R2(0,0,192,62,'#2a1d15');for(let i=0;i<192;i++){const h=10+Math.round(4*Math.abs(Math.sin(i/32*Math.PI)));R2(i,0,1,h,'#1a110b')}
+  for(const px of[40,152]){R2(px-1,6,3,52,'#7a4f2a');R2(px-2,4,5,3,'#5e3b1e')}
+  /* sadu bands */
+  for(let i=0;i<192;i++)for(let j=20;j<25;j++)R2(i,j,1,1,((i+j)%6<3)?'#a8323a':'#e9c46a');
+  R2(0,35,192,1,'#f4efe4');R2(0,46,192,1,'#f4efe4');
+  for(let i=0;i<192;i++)for(let j=36;j<46;j++){const d=Math.abs((i%12)-6)+Math.abs(j-40.5);R2(i,j,1,1,d<3?'#f4efe4':d<4.5?'#1a110b':(i%12===0&&j===40?'#e8742a':'#a8323a'))}
+  /* crossed swords above the sheikh's seat, one hanging crooked */
+  R2(80,10,1,1,'#ccc');for(let k=0;k<22;k++){R2(84+k,8+k*.6,1,1,'#d8dde2');R2(108-k,8+k*.6+(k>14?2:0),1,1,'#d8dde2')}R2(86,8,3,3,'#e9c46a');R2(103,8,3,3,'#e9c46a');
+  /* lanterns swinging wildly */
+  for(const[lx,ph]of[[22,0],[170,1.7]]){const sw=Math.round(Math.sin(t/260+ph)*4);R2(lx,6,1,10,'#c9a043');R2(lx-3+sw,16,7,9,'#c9a043');R2(lx-2+sw,18,5,5,Math.floor(t/150+lx)%3?'#ffd25e':'#ffb03a')}
+  /* floor and a carpet with one corner flipped over */
+  R2(0,62,192,58,'#c9a26a');R2(22,70,148,48,'#1f3a5a');R2(25,73,142,42,'#9a2a2a');
+  for(let i=26;i<166;i+=4){R2(i,71,2,1,'#e9c46a');R2(i,116,2,1,'#e9c46a')}
+  for(let i=0;i<8;i++){R2(158+i,108-i,12-i,1,'#c9a26a');R2(156+i,110-i,2,1,'#e9c46a')}
+  for(let i=0;i<9;i++){R2(96-i*4,96-i,i*8+1,1,'#e9c46a');R2(96-i*4,96+i,i*8+1,1,'#e9c46a')}
+  /* side and back seating */
+  R2(2,55,188,8,'#7a1f2b');R2(2,55,188,2,'#a8323a');for(let i=4;i<188;i+=17){if(i>66&&i<120)continue;R2(i,46,15,10,'#8f2633');R2(i,46,15,2,'#b8404b');R2(i,50,15,1,'#e9c46a')}
+  R2(0,63,14,48,'#7a1f2b');R2(178,63,14,48,'#7a1f2b');R2(12,63,2,48,'#a8323a');R2(178,63,2,48,'#a8323a');
+  /* the sheikh's seat at the head of the majlis (صدر المجلس) */
+  R2(70,28,52,32,'#5e1620');R2(70,28,52,2,'#e9c46a');R2(70,28,2,32,'#e9c46a');R2(120,28,2,32,'#e9c46a');R2(74,32,44,24,'#8f2633');
+  for(let k=0;k<5;k++)R2(78+k*8,36,4,4,'#e9c46a');R2(66,58,60,10,'#7a1f2b');R2(66,58,60,2,'#e9c46a');R2(64,62,8,8,'#5e1620');R2(120,62,8,8,'#5e1620');
+  const b=Math.floor(t/600)%2;x.drawImage(SHEIKH,96-SHEIKH.width,30+b,SHEIKH.width*2,SHEIKH.height*2);
+  /* the chaos: cushions thrown everywhere, a toppled dallah, spilled coffee, scattered cups and dates */
+  for(const[cx,cy,w,h,c]of[[34,80,14,7,'#b8404b'],[50,100,9,12,'#1f6f78'],[132,78,12,8,'#e9c46a'],[146,98,8,13,'#8f2633'],[112,104,13,6,'#2e7d32'],[62,84,7,7,'#c2603a']]){R2(cx,cy,w,h,c);R2(cx,cy,w,1,'#ffffff55');R2(cx+1,cy+h,w,1,'#00000044')}
+  R2(84,96,20,6,'#4a2a14');R2(88,94,12,3,'#5e3418');R2(100,99,7,3,'#5e3418');
+  R2(76,91,10,5,'#c9a043');R2(86,92,3,2,'#e9c46a');R2(73,92,3,2,'#c9a043');
+  for(const[cx,cy]of[[70,103],[108,90],[124,110],[90,109],[40,94]]){R2(cx,cy,3,2,'#f4efe4');R2(cx+1,cy+2,1,1,'#d8d0c4')}
+  for(let k=0;k<14;k++){const dx=(k*37)%120+36,dy=(k*23)%36+78;R2(dx,dy,2,1,'#6b3a1a')}
+  /* incense burner pouring out smoke */
+  R2(138,88,8,6,'#6b3a1a');R2(136,87,12,2,'#c9a043');R2(139,85,6,2,'#e8742a');
+  for(let k=0;k<14;k++){const py=(t/45+k*5)%46,sx=Math.round(Math.sin(t/300+k)*(2+py/8));x.globalAlpha=Math.max(0,1-py/46)*.75;R2(141+sx,84-py,3,2,'#d8d0c4')}x.globalAlpha=1;
+  /* rico's cat chasing back and forth across the carpet */
+  if(PETS.cat){const ph=(t/2600)%2,cx=ph<1?30+ph*130:160-(ph-1)*130,cy=110+Math.round(Math.abs(Math.sin(t/90)))*-1;x.save();x.translate(Math.round(cx),cy);if(ph>=1)x.scale(-1,1);x.drawImage(PETS.cat,-PETS.cat.width/2,-PETS.cat.height);x.restore()}
+  /* a falcon flapping in circles under the roof */
+  {const fx=96+Math.cos(t/900)*72,fy=24+Math.sin(t/450)*7,fr=FALCON[Math.floor(t/140)%2];x.drawImage(fr,Math.round(fx),Math.round(fy))}
+  /* the visitor: you, standing by the carpet, a little lost */
+  const me=meN();if(me)x.drawImage(sprite(me.look,0),48,64,9,14);
+  if(MJ)MJ=requestAnimationFrame(mjDraw)}
+function openMajlis(){$('#majlisIn').hidden=false;cancelAnimationFrame(MJ);MJ=requestAnimationFrame(mjDraw);setTimeout(()=>$('#mjTalk').focus(),50)}
+function closeMajlis(){$('#majlisIn').hidden=true;cancelAnimationFrame(MJ);MJ=0}
+$('#mjOut').onclick=closeMajlis;
+$('#mjTalk').onclick=()=>npcInfo('maqrood');
+mjc.addEventListener('click',e=>{const r=mjc.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*192,py=(e.clientY-r.top)/r.height*120;if(px>64&&px<128&&py>26&&py<72)npcInfo('maqrood')});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#majlisIn').hidden&&$('#talk').hidden)closeMajlis()});
+
+/* ---------- boot ---------- */
+function goSolo(msg){if(solo)return;solo=true;loaded=true;myId='me';status(msg);resolve();if(!people[myId])openJoin();render()}
+async function init(){initMap();render();tick();setInterval(tick,1000);setInterval(()=>{if(loaded)resolve()},60000);
+  const timer=setTimeout(()=>{if(!loaded)goSolo('تعذّر الاتصال بالقرية المشتركة. تلعب الآن وحدك على هذا الجهاز.')},10000);
+  if(!window.claude?.use){clearTimeout(timer);goSolo('وضع التجربة: تلعب وحدك على هذا الجهاز.');return}
+  try{[db,user]=await Promise.all([claude.use('db'),claude.use('user')])}catch(e){}
+  if(!db||!user){clearTimeout(timer);goSolo('سجّل الدخول لتلعب مع أهل القرية. الآن تلعب وحدك.');return}
+  try{myId=await user.id()}catch(e){}try{OWNER=!!(await user.isOwner())}catch(e){}if(!myId){clearTimeout(timer);goSolo('تعذّر التعرّف عليك. تلعب الآن وحدك.');return}
+  let pl=false,vl=false;
+  const data=d=>typeof d?.data==='function'?d.data():('data' in Object(d)?d.data:d);
+  const ready=()=>{if(solo||!pl||!vl)return;if(!loaded){loaded=true;clearTimeout(timer);status('');resolve();if(!people[myId])openJoin()}render()};
+  const fail=()=>{clearTimeout(timer);goSolo('تعذّر الاتصال بالقرية المشتركة. تلعب الآن وحدك.')};
+  db.collection('villagers').onSnapshot(s=>{const o={};for(const d of (s?.docs||[])){const x=data(d);if(d?.id&&x&&typeof x==='object')o[d.id]=x}people=o;pl=true;ready()},fail);
+  db.doc('village/main').onSnapshot(s=>{const ex=typeof s?.exists==='function'?s.exists():s?.exists;const x=ex===false?null:data(s);village=x&&typeof x==='object'&&'last' in x?x:null;vl=true;ready()},fail)}
+init();
+}
+</script>
+</body>
+</html>
