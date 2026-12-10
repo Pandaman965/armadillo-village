@@ -1,4 +1,4 @@
-# قرية ارماديلو
+# Armadillo City (مدينة ارماديلو)
 
 A pixel-art Arabic village game. This is the website version of the game made with Claude.
 
