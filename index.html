@@ -230,10 +230,7 @@ window.claude={use:async n=>n==='db'?db:n==='user'?user:null};})();
     <div data-p="shop"><section class="card"><h2>سوق القرية</h2><div id="shopP"></div></section></div>
     <div data-p="people">
       <section class="card"><h2>أهل القرية</h2><ul class="people" id="people"></ul></section>
-      <section class="card" id="invSec" hidden><h2>ادعُ أصدقاءك</h2>
-        <p style="margin:0 0 10px">من يدخل القرية برابطك يُحسب لك. 3 دعوات تجعلك «وجيهاً»، و10 تجعلك «شيخ القرية».</p>
-        <div class="row"><input class="link" id="inv" readonly aria-label="رابط الدعوة"><button class="btn" id="copy">انسخ</button></div>
-        <div class="row" style="margin-top:12px"><span class="big" id="invN">٠</span><span id="invT" class="hint" style="margin:0"></span></div></section>
+
     </div>
   </aside>
 </section>
@@ -805,7 +802,7 @@ function renderShop(){const n=meN();if(!n){$('#shopP').innerHTML='<p>ادخل ا
   ${SHOP.map(s=>`<div class="shop"><span class="sic sm">${ICON[s.k]}</span><div><b>${RES[s.k]}</b><small>عندك ${fmt(n.inv[s.k])}</small></div><span></span><button class="btn sm ghost" data-sell="${s.k}">بِع +${fmt(s.sell*QTY)}</button></div>`).join('')}
   <p class="hint">لا شراء في السوق: كل ما تملكه تجمعه بيدك من «العمل».</p>`}
 function render(){const today=dayId(),raw=people[myId],n=meN(),set=builtSet(village),{r,votes}=sumDay(today),tr=village?.treasury||{t:0,m:0,c:0};
-  drawWorld();hud();renderWorld();if(people[myId]&&!people[myId].side&&$('#join').hidden)openSidePick();renderWork();renderMe();renderShop();renderQuests();$('#invSec').hidden=!OWNER;
+  drawWorld();hud();renderWorld();if(people[myId]&&!people[myId].side&&$('#join').hidden)openSidePick();renderWork();renderMe();renderShop();renderQuests();
   $('#treasury').innerHTML=RK.map(k=>`<div class="res">${ICON[k]}<span>${RES[k]}</span><b>${fmt((Number(tr[k])||0)+r[k])}</b><span></span><span></span><em>+${fmt(r[k])} اليوم</em></div>`).join('');
   $('#donate').innerHTML=RK.map(k=>`<button class="btn sm ghost" data-don="${k}">${ICON[k]} تبرّع بـ٥ ${RES[k]}${n?` (عندك ${fmt(n.inv[k])})`:''}</button>`).join('');
   const pj=village?.proj;
@@ -817,10 +814,6 @@ function render(){const today=dayId(),raw=people[myId],n=meN(),set=builtSet(vill
   $('#verdict').textContent=!opts.length?'شكراً لكل أهل القرية.':!lead?'لم يصوّت أحد بعد. صوتك يحسم!':RK.every(k=>have(k)>=lead.cost[k])?`إذا بقي التصويت هكذا، يبدأ بناء «${lead.n}» عند الثالثة عصراً ويكتمل بعد ${fmt(lead.days)} أيام.`:`«${lead.n}» في المقدمة، لكن ينقص الخزينة: ${RK.filter(k=>have(k)<lead.cost[k]).map(k=>`${fmt(lead.cost[k]-have(k))} ${RES[k]}`).join('، ')}.`}
   const t=td(raw),left=Math.max(0,3-(t.p||0));$('#play').disabled=!!raw&&!left;$('#play').textContent=raw?'العب الآن':'ادخل القرية لتلعب';
   $('#plays').textContent=raw?`بقي لك ${fmt(left)} من 3 محاولات اليوم`:'';
-  const invN=raw?Object.values(people).filter(p=>p.by===raw.code).length:0;
-  $('#inv').value=raw?INVITE_BASE+'#inv-'+raw.code:'ادخل القرية لتحصل على رابطك';
-  $('#copy').disabled=!raw;$('#invN').textContent=fmt(invN);
-  $('#invT').textContent=invN>=10?'شيخ القرية':invN>=3?`وجيه. بقي ${fmt(10-invN)} لتصبح شيخ القرية`:`صديق دخلوا برابطك. بقي ${fmt(3-invN)} لتصبح وجيهاً`;
   const ps=Object.entries(people).map(([id,p])=>({id,p:norm(p),s:RK.reduce((a,k)=>a+(Number(td(p,today).r?.[k])||0),0)})).sort((a,b)=>b.s-a.s);
   $('#people').innerHTML=ps.length?ps.map(({id,p,s})=>{const c=Object.values(people).filter(q=>q.by&&q.by===p.code).length,bd=building(id,people[id]);return`<li class="${id===myId?'me':''}"><i style="background:${CLOTH[p.look.c]};border:2px solid #5e3b1e"></i><b>${esc(p.name||'ضيف')}</b><span class="n">${canHelp(id)?`<button class="btn sm" data-help="${esc(id)}">ساعد</button>`:fmt(s)}</span><small>${p.side?`${WORLDS[p.side].n} · ${wRank(p)} · `:''}${mainTitle(p)} · ${HL[effLv(id,people[id])].n}${bd?' · يبني الآن':''}${c>=10?' · شيخ القرية':c>=3?' · وجيه':''}</small></li>`}).join(''):'<li>لا أحد هنا بعد. كن أول من يسكن القرية!</li>';
   const lg=village?.log||[],ln=e=>BY[e.b]?.n||'';$('#log').innerHTML=lg.length?lg.map(e=>`<li>${e.k==='start'?`فاز «${ln(e)}» وبدأ بناؤه`:e.k==='done'?`اكتمل بناء «${ln(e)}»`:e.k==='short'||e.ok===false?`فاز «${ln(e)}» بالتصويت لكن الخزينة لم تكفِ، فبقيت الموارد للغد`:`بُني «${ln(e)}»`}<small>${dayLabel(e.d)}</small></li>`).join(''):'<li>لم يُبنَ شيء بعد. أول مبنى يبدأ بعد أول تصويت.<small>القرية تبدأ بموقد وخيام.</small></li>'}
@@ -851,7 +844,7 @@ $('#joinF').addEventListener('submit',e=>{e.preventDefault();const name=$('#nm')
 
 $('#opts').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const me=people[myId];if(!me){openJoin();return}
   const p=norm(cl(me)),d=dayId();p.days[d]={...td(p,d),v:b.dataset.v};bumpQ(p,'vote');saveMe(p)});
-$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#inv').value);$('#copy').textContent='نُسخ!'}catch(e){$('#inv').select();$('#copy').textContent='انسخه يدوياً'}setTimeout(()=>$('#copy').textContent='انسخ',2000)};
+
 
 /* ---------- mini-game ---------- */
 let G=null;const cv=$('#cv'),cx=cv.getContext('2d'),W=480,H=400;
